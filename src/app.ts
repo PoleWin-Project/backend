@@ -29,13 +29,11 @@ import configRoutes from "./modules/config/config.routes";
 import paddockRoutes from "./modules/paddock/paddock.routes";
 import challengesRoutes from "./modules/challenges/challenges.routes";
 import leaguesRoutes from "./modules/leagues/leagues.routes";
-import { errorHandler } from "./common/middleware/errorHandler";
-import { notFound } from "./common/middleware/notFound";
-import { jwtAuth } from "./common/middleware/jwtAuth";
-import { apiLimiter } from "./common/middleware/rateLimiter";
-import { landingHtml } from "./views/landing";
-import { landingScript } from "./views/landing/script";
-import { rootLinks } from "./common/utils/hateoas";
+import { errorHandler } from "./lib/middleware/errorHandler";
+import { notFound } from "./lib/middleware/notFound";
+import { jwtAuth } from "./lib/middleware/jwtAuth";
+import { apiLimiter } from "./lib/middleware/rateLimiter";
+import { rootLinks } from "./lib/utils/hateoas";
 
 const API_V1 = "/api/v1";
 
@@ -43,27 +41,13 @@ export function createApp() {
 	const app = express();
 
 	app.use(compression());
-	app.use(helmet({
-		contentSecurityPolicy: {
-			directives: {
-				...helmet.contentSecurityPolicy.getDefaultDirectives(),
-				"frame-src": ["'self'", "https://www.youtube-nocookie.com"],
-			},
-		},
-	}));
+	// Helmet retire aussi le header X-Powered-By, qui annonce Express.
+	app.use(helmet());
 	app.use(cors({ origin: env.corsOrigin, credentials: true }));
 	app.use("/badges", express.static(path.join(process.cwd(), "public/badges")));
 	app.use(express.json());
 	app.use(pinoHttp({ logger }));
 	app.use(jwtAuth);
-
-	app.get("/", (_req, res) => {
-		res.status(200).type("html").send(landingHtml());
-	});
-
-	app.get("/landing.js", (_req, res) => {
-		res.type("application/javascript").send(landingScript());
-	});
 
 	app.get("/api", (_req, res) => {
 		res.json({ _links: { v1: { href: "/api/v1", method: "GET" } } });
@@ -73,7 +57,10 @@ export function createApp() {
 		res.json({ _links: rootLinks });
 	});
 
-	app.use(`${API_V1}/docs`, swagger.serve, swagger.setup);
+	// Fermée en production : elle détaille toutes les routes de l'API.
+	if (env.apiDocsEnabled) {
+		app.use(`${API_V1}/docs`, swagger.serve, swagger.setup);
+	}
 
 	app.use(API_V1, healthRoutes);
 

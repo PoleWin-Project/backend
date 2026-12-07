@@ -1,9 +1,9 @@
 import { Op, QueryTypes, Transaction, UniqueConstraintError } from "sequelize";
-import { sequelize } from "../../database/sequelize";
-import { httpErrors } from "../../common/errors/http";
+import { sequelize } from "../../db/sequelize";
+import { httpErrors } from "../../lib/errors/http";
 import { env, isChampionshipMode } from "../../config/env";
 import { logger } from "../../config/logger";
-import { PredictionModel, PronosticModel } from "../../database/models";
+import { PredictionModel, PronosticModel } from "../../db/models";
 import {
     OPEN_PRONOSTIC_STATUSES,
     PredictionsRepository,
@@ -20,7 +20,7 @@ import {
 import { autoResolve, isWinnerForType } from "./predictions.autoresolve";
 import { isResultCandidateConfirmed } from "./predictionResultState";
 import { notifyUser } from "../push/push.service";
-import { emitToUser } from "../../socket/ws.handler";
+import { emitToUser } from "../../realtime/ws.handler";
 import { seasonsService } from "../seasons/seasons.service";
 import { championshipService } from "../championship/championship.service";
 import { rewardOptionsService } from "../championship/rewardOptions.service";

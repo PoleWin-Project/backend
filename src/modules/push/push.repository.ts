@@ -1,4 +1,4 @@
-import { PushTokenModel } from "../../database/models";
+import { PushTokenModel } from "../../db/models";
 
 export class PushRepository {
     /** Enregistre (ou réassocie) un token. Un même token appartient à un seul user. */

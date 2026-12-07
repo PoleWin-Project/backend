@@ -1,16 +1,16 @@
-import "./types/express";
+import "./lib/types/express";
 
 import * as Sentry from "@sentry/node";
 import { createServer } from "http";
 import { createApp } from "./app";
 import { env } from "./config/env";
 import { logger } from "./config/logger";
-import { connectToDatabase } from "./database/pg.client";
-import { initModels } from "./database/models";
-import { sequelize } from "./database/sequelize";
+import { connectToDatabase } from "./db/pg.client";
+import { initModels } from "./db/models";
+import { sequelize } from "./db/sequelize";
 import { autoResolveScheduler } from "./modules/predictions/autoresolve.scheduler";
 import { sessionStartScheduler } from "./modules/raceSessions/sessionStart.scheduler";
-import { setupWsServer } from "./socket/ws.handler";
+import { setupWsServer } from "./realtime/ws.handler";
 import { getSessionsService } from "./modules/sessions/sessions.service";
 
 if (env.sentryDsn) {

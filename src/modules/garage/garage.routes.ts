@@ -1,7 +1,7 @@
 import { Router, Request, Response, NextFunction } from "express";
 import { z } from "zod";
-import { requireAuth } from "../../common/security/requireAuth";
-import { validateQuery } from "../../common/middleware/validate";
+import { requireAuth } from "../../lib/security/requireAuth";
+import { validateQuery } from "../../lib/middleware/validate";
 import { garageService } from "./garage.service";
 
 /**

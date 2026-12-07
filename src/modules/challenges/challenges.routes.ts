@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
-import { requireAuth } from "../../common/security/requireAuth";
-import { validateBody } from "../../common/middleware/validate";
+import { requireAuth } from "../../lib/security/requireAuth";
+import { validateBody } from "../../lib/middleware/validate";
 import { challengesService } from "./challenges.service";
 
 const router = Router();

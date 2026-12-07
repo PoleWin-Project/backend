@@ -30,7 +30,7 @@ import {
     SeasonScoreModel,
     SeasonModel,
     SeasonFinalStandingModel,
-} from "../../database/models";
+} from "../../db/models";
 import { seasonsService } from "../../modules/seasons/seasons.service";
 import { OpenF1Service } from "../../modules/openf1/openf1.service";
 import { PredictionsService } from "../../modules/predictions/predictions.service";
@@ -39,7 +39,7 @@ import { garageService } from "../../modules/garage/garage.service";
 import { championshipService } from "../../modules/championship/championship.service";
 import { ChampionshipLeaderboardService } from "../../modules/leaderboard/leaderboard.championship.service";
 import { createApp } from "../../app";
-import { signAccessToken } from "../../common/utils/jwt";
+import { signAccessToken } from "../../lib/utils/jwt";
 import {
     closeDb,
     createActiveSeason,

@@ -6,7 +6,7 @@ import {
     PronosticDetailModel,
     ProfileModel,
     RaceSessionModel,
-} from "../../database/models";
+} from "../../db/models";
 
 /** Statuts d'un pronostic qui attend encore son résultat. */
 export const OPEN_PRONOSTIC_STATUSES = ["draft", "submitted", "awaiting_verification"] as const;

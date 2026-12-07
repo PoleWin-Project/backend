@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { requireAuth } from "../../common/security/requireAuth";
-import { validateBody } from "../../common/middleware/validate";
+import { requireAuth } from "../../lib/security/requireAuth";
+import { validateBody } from "../../lib/middleware/validate";
 import { RegisterPushTokenDto, RemovePushTokenDto } from "./push.dto";
 import { PushController } from "./push.controller";
 

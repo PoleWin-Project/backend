@@ -2,11 +2,11 @@ import { OAuth2Client } from 'google-auth-library';
 import appleSignin from 'apple-signin-auth';
 import { randomBytes } from 'crypto';
 import { UniqueConstraintError } from 'sequelize';
-import { UserModel, ProfileModel } from "../../database/models";
-import { hashPassword } from "../../common/utils/password";
-import { signAccessToken, signRefreshToken } from "../../common/utils/jwt";
-import { AuthUser } from "../../common/security/auth.types";
-import { sequelize } from "../../database/sequelize";
+import { UserModel, ProfileModel } from "../../db/models";
+import { hashPassword } from "../../lib/utils/password";
+import { signAccessToken, signRefreshToken } from "../../lib/utils/jwt";
+import { AuthUser } from "../../lib/security/auth.types";
+import { sequelize } from "../../db/sequelize";
 import { getScoreFields } from "../championship/scoreSummary";
 
 const googleClient = new OAuth2Client();

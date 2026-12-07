@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
-import { requireAuth } from "../../common/security/requireAuth";
-import { validateBody } from "../../common/middleware/validate";
+import { requireAuth } from "../../lib/security/requireAuth";
+import { validateBody } from "../../lib/middleware/validate";
 import { paddockService } from "./paddock.service";
 const router = Router();
 router.get('/paddock', requireAuth, async (req, res, next) => {

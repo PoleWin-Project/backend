@@ -2,8 +2,8 @@ import request from "supertest";
 import express from "express";
 import helmet from "helmet";
 import healthRoutes from "../modules/health/health.routes";
-import { errorHandler } from "../common/middleware/errorHandler";
-import { notFound } from "../common/middleware/notFound";
+import { errorHandler } from "../lib/middleware/errorHandler";
+import { notFound } from "../lib/middleware/notFound";
 
 function buildTestApp() {
     const app = express();

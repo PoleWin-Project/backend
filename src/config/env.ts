@@ -51,6 +51,9 @@ const EnvSchema = z.object({
     // Comportement face à un ancien client qui envoie encore `pointsStaked` en mode
     // championship : "accept" = la mise est ignorée, "reject" = 426 Upgrade Required.
     LEGACY_CLIENT_POLICY:   z.enum(["accept", "reject"]).default("accept"),
+    // Doc Swagger sur /api/v1/docs. Par défaut : ouverte hors production, fermée en production.
+    // Mettre "true" sur l'environnement de preview pour l'y ouvrir.
+    API_DOCS_ENABLED:       z.enum(["true", "false"]).optional(),
 });
 
 const result = EnvSchema.safeParse(process.env);
@@ -87,6 +90,9 @@ export const env = {
     resultConfirmationMinutes: d.RESULT_CONFIRMATION_MINUTES,
     resultReconciliationHours: d.RESULT_RECONCILIATION_HOURS,
     legacyClientPolicy:    d.LEGACY_CLIENT_POLICY,
+    apiDocsEnabled:        d.API_DOCS_ENABLED
+        ? d.API_DOCS_ENABLED === "true"
+        : d.NODE_ENV !== "production",
 };
 
 /** Raccourci lisible pour les branches de code dépendant du modèle de score. */

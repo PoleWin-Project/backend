@@ -1,4 +1,4 @@
-import { openf1Client } from "../../common/clients/openf1.client";
+import { openf1Client } from "../../lib/clients/openf1.client";
 import { OpenF1Driver, OpenF1Lap, OpenF1RaceControl, OpenF1SessionResult } from "../openf1/openf1.types";
 import { PREDICTION_TYPES } from "./predictions.dto";
 

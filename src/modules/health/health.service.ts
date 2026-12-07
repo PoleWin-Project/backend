@@ -1,4 +1,4 @@
-import { getDbClient } from "../../database/pg.client";
+import { getDbClient } from "../../db/pg.client";
 import { appVersion } from "../../config/version";
 
 export function getHealth() {

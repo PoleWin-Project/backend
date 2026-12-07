@@ -1,6 +1,6 @@
 import { Op, QueryTypes } from "sequelize";
-import { sequelize } from "../../database/sequelize";
-import { LeagueModel, LeagueMemberModel, ProfileModel, UserModel } from "../../database/models";
+import { sequelize } from "../../db/sequelize";
+import { LeagueModel, LeagueMemberModel, ProfileModel, UserModel } from "../../db/models";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 

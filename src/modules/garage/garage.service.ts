@@ -1,11 +1,11 @@
 import { Transaction } from "sequelize";
-import { sequelize } from "../../database/sequelize";
-import { httpErrors } from "../../common/errors/http";
+import { sequelize } from "../../db/sequelize";
+import { httpErrors } from "../../lib/errors/http";
 import {
     GarageTransactionKind,
     GarageTransactionModel,
     GarageWalletModel,
-} from "../../database/models";
+} from "../../db/models";
 
 export interface GarageMovement {
     userId: number;

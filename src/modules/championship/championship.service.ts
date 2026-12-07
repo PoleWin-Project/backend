@@ -1,6 +1,6 @@
 import { QueryTypes, Transaction } from "sequelize";
-import { sequelize } from "../../database/sequelize";
-import { SeasonScoreModel } from "../../database/models";
+import { sequelize } from "../../db/sequelize";
+import { SeasonScoreModel } from "../../db/models";
 import { seasonsService } from "../seasons/seasons.service";
 
 /**

@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { validateBody } from "../../common/middleware/validate";
-import { requireAuth } from "../../common/security/requireAuth";
+import { validateBody } from "../../lib/middleware/validate";
+import { requireAuth } from "../../lib/security/requireAuth";
 import { LeaguesController } from "./leagues.controller";
 import { CreateLeagueDto, JoinLeagueDto, UpdateLeagueDto } from "./leagues.dto";
 

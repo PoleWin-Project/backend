@@ -1,6 +1,6 @@
 import { SyncService } from "../modules/predictions/sync.service";
-import { sequelize } from "../database/sequelize";
-import { initModels } from "../database/models";
+import { sequelize } from "../db/sequelize";
+import { initModels } from "../db/models";
 
 async function main() {
     await sequelize.authenticate();

@@ -1,5 +1,5 @@
-import { httpErrors } from "../../common/errors/http";
-import { ChatChannelModel, UserModel } from "../../database/models";
+import { httpErrors } from "../../lib/errors/http";
+import { ChatChannelModel, UserModel } from "../../db/models";
 import { CreateChannelMessageInput, ListChannelMessagesQuery } from "./channelMessages.dto";
 import { ChannelMessagesRepository } from "./channelMessages.repository";
 import { chatLiveService } from "./channelMessages.live";

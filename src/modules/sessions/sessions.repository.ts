@@ -1,7 +1,7 @@
 import { Op } from "sequelize";
-import { PredictionModel, RaceSessionModel } from "../../database/models";
+import { PredictionModel, RaceSessionModel } from "../../db/models";
 import { CreateSessionInput, ListSessionsQuery, UpdateSessionInput } from "./sessions.dto";
-import { sequelize } from "../../database/sequelize";
+import { sequelize } from "../../db/sequelize";
 import { OpenF1Session } from "../openf1/openf1.types";
 
 export class SessionsRepository {

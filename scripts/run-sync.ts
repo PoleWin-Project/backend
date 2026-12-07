@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { SyncService } from "../src/modules/predictions/sync.service";
-import { sequelize } from "../src/database/sequelize";
-import { initModels } from "../src/database/models/initModels";
+import { sequelize } from "../src/db/sequelize";
+import { initModels } from "../src/db/models/initModels";
 
 async function run() {
     try {

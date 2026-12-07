@@ -34,7 +34,7 @@
  */
 import "dotenv/config";
 import { QueryTypes, Transaction } from "sequelize";
-import { sequelize } from "../src/database/sequelize";
+import { sequelize } from "../src/db/sequelize";
 
 // ── Paramètres ───────────────────────────────────────────────────────────────
 

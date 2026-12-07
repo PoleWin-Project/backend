@@ -1,5 +1,5 @@
-import { httpErrors } from "../../common/errors/http";
-import { RaceSessionModel } from "../../database/models";
+import { httpErrors } from "../../lib/errors/http";
+import { RaceSessionModel } from "../../db/models";
 import {
     ListChatChannelsQuery,
 } from "./chatChannels.dto";

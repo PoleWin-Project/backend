@@ -1,4 +1,4 @@
-import { BadgeModel, UserBadgeModel } from "../../database/models";
+import { BadgeModel, UserBadgeModel } from "../../db/models";
 import { isChampionshipMode } from "../../config/env";
 import { championshipService } from "./championship.service";
 import { garageService } from "../garage/garage.service";

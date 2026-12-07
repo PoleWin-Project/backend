@@ -1,7 +1,7 @@
 import { QueryTypes } from "sequelize";
-import { sequelize } from "../../database/sequelize";
-import { httpErrors } from "../../common/errors/http";
-import { LeagueModel } from "../../database/models";
+import { sequelize } from "../../db/sequelize";
+import { httpErrors } from "../../lib/errors/http";
+import { LeagueModel } from "../../db/models";
 import { seasonsService } from "../seasons/seasons.service";
 
 /**

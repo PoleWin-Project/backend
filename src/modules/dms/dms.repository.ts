@@ -1,5 +1,5 @@
 import { Op, literal, col, fn } from "sequelize";
-import { DirectMessageModel, UserModel, ProfileModel } from "../../database/models";
+import { DirectMessageModel, UserModel, ProfileModel } from "../../db/models";
 import { ListDmsQuery } from "./dms.dto";
 
 const senderAttrs = ["id", "username"];

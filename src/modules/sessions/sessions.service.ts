@@ -1,4 +1,4 @@
-import { httpErrors } from "../../common/errors/http";
+import { httpErrors } from "../../lib/errors/http";
 import { SessionsRepository } from "./sessions.repository";
 import { CreateSessionInput, ListSessionsQuery, UpdateSessionInput } from "./sessions.dto";
 import { OpenF1Service } from "../openf1/openf1.service";
