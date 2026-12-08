@@ -1,20 +1,20 @@
 import { UniqueConstraintError } from 'sequelize';
-import { UserModel, ProfileModel } from '../../database/models';
-import { sequelize } from '../../database/sequelize';
+import { UserModel, ProfileModel } from '../../db/models';
+import { sequelize } from '../../db/sequelize';
 import { processSocialLogin } from './auth.social';
 
-jest.mock('../../database/models', () => ({
+jest.mock('../../db/models', () => ({
     UserModel: { findOne: jest.fn(), create: jest.fn() },
     ProfileModel: { create: jest.fn() },
 }));
-jest.mock('../../database/sequelize', () => ({
+jest.mock('../../db/sequelize', () => ({
     sequelize: { transaction: jest.fn() },
 }));
 jest.mock('../championship/scoreSummary', () => ({
     getScoreFields: jest.fn().mockResolvedValue({ points: 0, championshipPoints: 0, garageCredits: 0 }),
 }));
-jest.mock('../../common/utils/password', () => ({ hashPassword: jest.fn().mockResolvedValue('hash') }));
-jest.mock('../../common/utils/jwt', () => ({
+jest.mock('../../lib/utils/password', () => ({ hashPassword: jest.fn().mockResolvedValue('hash') }));
+jest.mock('../../lib/utils/jwt', () => ({
     signAccessToken: jest.fn().mockReturnValue('access'),
     signRefreshToken: jest.fn().mockReturnValue('refresh'),
 }));

@@ -1,5 +1,5 @@
 import { Op } from "sequelize";
-import { RaceSessionModel } from "../../database/models";
+import { RaceSessionModel } from "../../db/models";
 import {
     CreateRaceSessionInput,
     ListRaceSessionsQuery,

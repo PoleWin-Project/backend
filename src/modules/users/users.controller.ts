@@ -1,7 +1,7 @@
 import { withPublicAvatars } from "../paddock/publicAvatars";
 import { Request, Response, NextFunction } from "express";
 import { UsersService } from "./users.service";
-import { withLinks, meLinks, publicProfileLinks } from "../../common/utils/hateoas";
+import { withLinks, meLinks, publicProfileLinks } from "../../lib/utils/hateoas";
 import { ListUsersQuery } from "./users.dto";
 import { withSeasonPoints } from "../championship/scoreSummary";
 import { seasonsService } from "../seasons/seasons.service";

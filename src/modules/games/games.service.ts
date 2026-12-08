@@ -1,7 +1,7 @@
 import { Op, QueryTypes, Transaction } from "sequelize";
-import { GamePlayModel, ProfileModel } from "../../database/models";
-import { httpErrors } from "../../common/errors/http";
-import { sequelize } from "../../database/sequelize";
+import { GamePlayModel, ProfileModel } from "../../db/models";
+import { httpErrors } from "../../lib/errors/http";
+import { sequelize } from "../../db/sequelize";
 import { isChampionshipMode } from "../../config/env";
 import { garageService } from "../garage/garage.service";
 

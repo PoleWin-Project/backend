@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { requireAuth } from "../../common/security/requireAuth";
-import { validateQuery } from "../../common/middleware/validate";
+import { requireAuth } from "../../lib/security/requireAuth";
+import { validateQuery } from "../../lib/middleware/validate";
 import { LeaderboardQueryDto } from "./leaderboard.dto";
 import { LeaderboardController } from "./leaderboard.controller";
 

@@ -1,4 +1,4 @@
-jest.mock("../../database/sequelize", () => ({
+jest.mock("../../db/sequelize", () => ({
     sequelize: {
         transaction: jest.fn((cb: (tx: object) => unknown) => cb({})),
     },

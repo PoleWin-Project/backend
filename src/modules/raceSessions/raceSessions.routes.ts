@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { requireRole } from "../../common/security/requireAuth";
-import { validateBody, validateQuery } from "../../common/middleware/validate";
+import { requireRole } from "../../lib/security/requireAuth";
+import { validateBody, validateQuery } from "../../lib/middleware/validate";
 import {
     CreateRaceSessionDto,
     ListRaceSessionsQueryDto,

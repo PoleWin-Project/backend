@@ -1,4 +1,4 @@
-import { httpErrors } from "../../common/errors/http";
+import { httpErrors } from "../../lib/errors/http";
 import { OpenF1Service } from "../openf1/openf1.service";
 import { ChatChannelsService } from "../chatChannels/chatChannels.service";
 import {

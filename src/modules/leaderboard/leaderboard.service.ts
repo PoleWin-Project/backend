@@ -1,4 +1,4 @@
-import { httpErrors } from "../../common/errors/http";
+import { httpErrors } from "../../lib/errors/http";
 import { LeaderboardRepository, SessionRankRow } from "./leaderboard.repository";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────

@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import { UserModel } from "../../database/models";
+import { UserModel } from "../../db/models";
 import { withPublicAvatars } from "../paddock/publicAvatars";
 import { notifyUser } from "../push/push.service";
 import { CreateLeagueInput, JoinLeagueInput, UpdateLeagueInput } from "./leagues.dto";

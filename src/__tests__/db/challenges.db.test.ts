@@ -3,9 +3,9 @@ jest.mock("../../modules/push/push.service", () => ({
 }));
 import request from "supertest";
 import { createApp } from "../../app";
-import { signAccessToken } from "../../common/utils/jwt";
+import { signAccessToken } from "../../lib/utils/jwt";
 import { env } from "../../config/env";
-import { GamePlayModel, GarageTransactionModel, PredictionModel, PronosticModel, ProfileModel } from "../../database/models";
+import { GamePlayModel, GarageTransactionModel, PredictionModel, PronosticModel, ProfileModel } from "../../db/models";
 import { ChallengesService, weekWindow } from "../../modules/challenges/challenges.service";
 import { garageService } from "../../modules/garage/garage.service";
 import { setupDb, resetDb, closeDb, createUser, createActiveSeason, createOpenPrediction } from "./helpers";

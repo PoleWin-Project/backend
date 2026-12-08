@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import { httpErrors } from "../../common/errors/http";
+import { httpErrors } from "../../lib/errors/http";
 import { ChatChannelsService } from "./chatChannels.service";
 import { ListChatChannelsQuery } from "./chatChannels.dto";
 

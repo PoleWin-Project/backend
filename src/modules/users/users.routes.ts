@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { UsersController } from "./users.controller";
-import { requireAuth, requireRole } from "../../common/security/requireAuth";
-import { validateBody, validateQuery } from "../../common/middleware/validate";
+import { requireAuth, requireRole } from "../../lib/security/requireAuth";
+import { validateBody, validateQuery } from "../../lib/middleware/validate";
 import { AdminUpdateUserDto, ListUsersQueryDto, UpdateMeDto } from "./users.dto";
 
 const router = Router();

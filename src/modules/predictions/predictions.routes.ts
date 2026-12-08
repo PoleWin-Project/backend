@@ -1,8 +1,8 @@
 import { Router } from "express";
 import { PredictionsController } from "./predictions.controller";
-import { requireAuth, requireRole } from "../../common/security/requireAuth";
-import { validateBody, validateQuery } from "../../common/middleware/validate";
-import { pronosticLimiter } from "../../common/middleware/rateLimiter";
+import { requireAuth, requireRole } from "../../lib/security/requireAuth";
+import { validateBody, validateQuery } from "../../lib/middleware/validate";
+import { pronosticLimiter } from "../../lib/middleware/rateLimiter";
 import {
     CreatePredictionDto,
     ListMyPronosticsDto,

@@ -1,7 +1,7 @@
 import { QueryTypes, Transaction } from "sequelize";
-import { sequelize } from "../../database/sequelize";
+import { sequelize } from "../../db/sequelize";
 import { isChampionshipMode } from "../../config/env";
-import { httpErrors } from "../../common/errors/http";
+import { httpErrors } from "../../lib/errors/http";
 import { garageService } from "../garage/garage.service";
 
 import { weeklySelection, CosmeticKind } from "./paddock.rotation";

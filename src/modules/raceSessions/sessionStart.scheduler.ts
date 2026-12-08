@@ -1,6 +1,6 @@
 import { Op } from "sequelize";
 import { logger } from "../../config/logger";
-import { RaceSessionModel } from "../../database/models";
+import { RaceSessionModel } from "../../db/models";
 import { broadcastToAll } from "../push/push.service";
 
 const INTERVAL_MS = 2 * 60 * 1000; // toutes les 2 minutes

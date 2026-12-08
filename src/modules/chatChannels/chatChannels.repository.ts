@@ -1,4 +1,4 @@
-import { ChatChannelModel, RaceSessionModel } from "../../database/models";
+import { ChatChannelModel, RaceSessionModel } from "../../db/models";
 import {
     CreateChatChannelInput,
     ListChatChannelsQuery,

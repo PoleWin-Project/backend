@@ -1,14 +1,14 @@
 import "dotenv/config";
 import { Op } from "sequelize";
-import { sequelize } from "../src/database/sequelize";
-import { initModels } from "../src/database/models/initModels";
+import { sequelize } from "../src/db/sequelize";
+import { initModels } from "../src/db/models/initModels";
 import {
     PredictionModel,
     PronosticModel,
     PronosticDetailModel,
     ProfileModel,
     RaceSessionModel,
-} from "../src/database/models";
+} from "../src/db/models";
 
 const KEPT_TYPES = ["POLE_POSITION", "RACE_WINNER", "SPRINT_WINNER"];
 

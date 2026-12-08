@@ -1,13 +1,13 @@
 import { Op, UniqueConstraintError, Transaction } from "sequelize";
-import { sequelize } from "../../database/sequelize";
+import { sequelize } from "../../db/sequelize";
 import { sendMail } from "../../config/mailer";
-import { verifyEmailTemplate, resetPasswordTemplate } from "../../common/utils/emailTemplates";
+import { verifyEmailTemplate, resetPasswordTemplate } from "../../lib/utils/emailTemplates";
 import {
     UserModel,
     ProfileModel,
-} from "../../database/models";
+} from "../../db/models";
 
-import { hashPassword, verifyPassword } from "../../common/utils/password";
+import { hashPassword, verifyPassword } from "../../lib/utils/password";
 import {
     signAccessToken,
     signRefreshToken,
@@ -16,14 +16,14 @@ import {
     verifyEmailToken,
     verifyRefreshToken,
     verifyPasswordResetToken,
-} from "../../common/utils/jwt";
+} from "../../lib/utils/jwt";
 import {
     LoginInput,
     RegisterInput,
     VerifyEmailPayload,
     PasswordResetPayload,
 } from "./auth.dto";
-import { AuthUser } from "../../common/security/auth.types";
+import { AuthUser } from "../../lib/security/auth.types";
 import { getScoreFields } from "../championship/scoreSummary";
 
 export class AuthService {

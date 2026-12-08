@@ -1,6 +1,6 @@
 import { withPublicAvatars } from "../paddock/publicAvatars";
 import { NextFunction, Request, Response } from "express";
-import { httpErrors } from "../../common/errors/http";
+import { httpErrors } from "../../lib/errors/http";
 import { ListChannelMessagesQuery } from "./channelMessages.dto";
 import { ChannelMessagesService } from "./channelMessages.service";
 

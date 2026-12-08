@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { BadgesController } from "./badges.controller";
-import { requireAuth, requireRole } from "../../common/security/requireAuth";
-import { validateBody } from "../../common/middleware/validate";
+import { requireAuth, requireRole } from "../../lib/security/requireAuth";
+import { validateBody } from "../../lib/middleware/validate";
 import { CreateBadgeDto, UpdateBadgeDto, AwardBadgeDto } from "./badges.dto";
 
 const router = Router();

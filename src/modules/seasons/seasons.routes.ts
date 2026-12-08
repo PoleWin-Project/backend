@@ -1,6 +1,6 @@
 import { Router, Request, Response, NextFunction } from "express";
-import { requireAuth } from "../../common/security/requireAuth";
-import { httpErrors } from "../../common/errors/http";
+import { requireAuth } from "../../lib/security/requireAuth";
+import { httpErrors } from "../../lib/errors/http";
 import { seasonsService } from "./seasons.service";
 import { championshipService } from "../championship/championship.service";
 

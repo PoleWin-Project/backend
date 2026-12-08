@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { validateQuery } from "../../common/middleware/validate";
+import { validateQuery } from "../../lib/middleware/validate";
 import { ListChatChannelsQueryDto } from "./chatChannels.dto";
 import { ChatChannelsController } from "./chatChannels.controller";
 
