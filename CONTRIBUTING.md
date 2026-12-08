@@ -1,43 +1,46 @@
-# Contribuer à PoleWin
+# Contribuer à Polewin
 
-> ⚠️ Ces règles sont des **conventions d'équipe**. Elles ne sont pas (encore) forcées techniquement
-> par GitHub : la protection de branche nécessite un plan **GitHub Team** sur repos privés.
-> En attendant, **on s'engage à les respecter tous les deux**.
+Les règles complètes sont dans [`AGENTS.md`](AGENTS.md). Elles valent pour les devs comme pour les agents IA.
+Ce fichier en est le résumé.
 
-## 🌳 Modèle de branches
+## Branches
 
 ```
-feature/ma-feature  ─┐
-feature/autre-truc  ─┼──►  develop  ──►  main (PROD uniquement)
-classement          ─┘
+feature/*  ─┐
+fix/*      ─┼──►  develop  ──►  main, la prod
+chore/*    ─┘
+hotfix/*   ───────────────────►  main, puis develop
 ```
 
-- **`main`** : uniquement ce qui part en **production**. On ne pousse JAMAIS directement dessus.
-- **`develop`** : branche d'intégration. C'est ici qu'on merge toutes les features.
-- **`feature/*`** : une branche par feature, créée **depuis `develop`**.
+- `main` : ce qui part en production. Jamais de push direct.
+- `develop` : branche d'intégration. Jamais de push direct.
+- `feature/*`, `fix/*`, `chore/*` : créées depuis `develop` à jour.
+- `hotfix/*` : correctif urgent, créé depuis `main`, mergé dans `main` puis dans `develop`.
 
-## 🔁 Workflow
+Nom de branche avec la carte Trello : `feature/us-89-titre-court`.
+
+## Travailler sur une carte
 
 1. Partir de `develop` à jour :
    ```bash
-   git checkout develop && git pull
-   git checkout -b feature/ma-feature
+   git switch develop && git pull
+   git switch -c feature/us-89-titre-court
    ```
-2. Bosser, committer, pousser sa branche.
-3. Ouvrir une **Pull Request** `feature/ma-feature` → **`develop`** (jamais vers `main`).
-4. **Faire reviewer par l'autre dev.** ❌ On ne merge JAMAIS sa propre PR sans review.
-5. Une fois `develop` stable et testé → PR **`develop`** → **`main`** pour la mise en prod.
+2. Coder en suivant `AGENTS.md`. Écrire les tests de ce qu'on ajoute.
+3. Committer au format Conventional Commits, en français :
+   ```
+   feat(leagues): ajoute le bouton pour quitter l'écurie
+   fix(predictions): corrige le calcul des points en qualif
+   chore(deps): met à jour expo
+   ```
+   Types : `feat`, `fix`, `chore`, `refactor`, `test`, `docs`.
+4. Ouvrir une PR vers `develop` avec le modèle. Elle cite sa carte Trello.
+5. Faire relire. On ne merge jamais sans l'approbation d'un autre membre.
 
-## ✅ Règles d'or
+## Règles d'or
 
-- ❌ Pas de push direct sur `main` ni `develop`.
-- ❌ Pas d'auto-review : la personne qui écrit la PR ne l'approuve pas elle-même.
-- ✅ Toujours passer par une Pull Request.
-- ✅ Au moins **1 review** de l'autre membre avant merge.
-- ✅ La branche doit être à jour avec `develop` avant merge (résoudre les conflits chez soi).
-
-## 🏷️ Convention de nommage des branches
-
-- `feature/xxx` — nouvelle fonctionnalité
-- `fix/xxx` — correction de bug
-- `chore/xxx` — config, outillage, docs
+- Une PR = un sujet, une carte.
+- La branche est à jour avec `develop` avant le merge. Les conflits se règlent chez soi.
+- Pas de nouveau dossier ni de nouvelle dépendance sans en parler dans la PR.
+- Aucun secret dans le code, les commits ou les messages.
+- Les règles de branche de GitHub bloquent le push direct et le merge sans approbation.
