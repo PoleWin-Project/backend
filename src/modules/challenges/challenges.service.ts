@@ -1,8 +1,8 @@
 import { QueryTypes, Transaction } from "sequelize";
-import { sequelize } from "../../database/sequelize";
+import { sequelize } from "../../db/sequelize";
 import { isChampionshipMode } from "../../config/env";
-import { httpErrors } from "../../common/errors/http";
-import { GarageTransactionModel } from "../../database/models";
+import { httpErrors } from "../../lib/errors/http";
+import { GarageTransactionModel } from "../../db/models";
 import { garageService } from "../garage/garage.service";
 
 export function weekWindow(now = new Date()) {

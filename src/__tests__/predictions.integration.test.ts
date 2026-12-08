@@ -20,9 +20,9 @@ import request from "supertest";
 import express, { Request, Response, NextFunction } from "express";
 import { PredictionsService } from "../modules/predictions/predictions.service";
 import predictionsRoutes from "../modules/predictions/predictions.routes";
-import { errorHandler } from "../common/middleware/errorHandler";
-import { notFound } from "../common/middleware/notFound";
-import { AppError } from "../common/errors/AppError";
+import { errorHandler } from "../lib/middleware/errorHandler";
+import { notFound } from "../lib/middleware/notFound";
+import { AppError } from "../lib/errors/AppError";
 
 const MockedClass = PredictionsService as jest.MockedClass<typeof PredictionsService>;
 let svc: any;

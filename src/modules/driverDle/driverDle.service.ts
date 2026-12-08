@@ -1,5 +1,5 @@
-import { httpErrors } from "../../common/errors/http";
-import { AppError } from "../../common/errors/AppError";
+import { httpErrors } from "../../lib/errors/http";
+import { AppError } from "../../lib/errors/AppError";
 import { logger } from "../../config/logger";
 import { OpenF1Service } from "../openf1/openf1.service";
 import { GamesService } from "../games/games.service";

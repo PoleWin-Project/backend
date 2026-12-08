@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { requireAuth } from "../../common/security/requireAuth";
-import { validateBody, validateQuery } from "../../common/middleware/validate";
+import { requireAuth } from "../../lib/security/requireAuth";
+import { validateBody, validateQuery } from "../../lib/middleware/validate";
 import { SendDmDto, ListDmsQueryDto } from "./dms.dto";
 import { DmsController } from "./dms.controller";
 

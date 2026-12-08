@@ -1,8 +1,8 @@
 import { WebSocketServer, WebSocket } from "ws";
 import { Server as HttpServer } from "http";
 import { parse } from "url";
-import { verifyAccessToken } from "../common/utils/jwt";
-import { AuthUser } from "../common/security/auth.types";
+import { verifyAccessToken } from "../lib/utils/jwt";
+import { AuthUser } from "../lib/security/auth.types";
 import { logger } from "../config/logger";
 
 // userId → set of open sockets

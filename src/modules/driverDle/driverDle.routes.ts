@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { DriverDleController } from "./driverDle.controller";
-import { requireAuth } from "../../common/security/requireAuth";
+import { requireAuth } from "../../lib/security/requireAuth";
 
 const router = Router();
 const controller = new DriverDleController();

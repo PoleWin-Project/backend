@@ -1,16 +1,16 @@
 jest.mock("../../modules/push/push.service", () => ({ notifyUser: jest.fn(), broadcastToAll: jest.fn(), PushService: jest.fn() }));
 import request from "supertest";
 import { createApp } from "../../app";
-import { signAccessToken } from "../../common/utils/jwt";
+import { signAccessToken } from "../../lib/utils/jwt";
 import { env } from "../../config/env";
-import { sequelize } from "../../database/sequelize";
-import { ProfileModel, GarageTransactionModel, BadgeModel, UserBadgeModel } from "../../database/models";
+import { sequelize } from "../../db/sequelize";
+import { ProfileModel, GarageTransactionModel, BadgeModel, UserBadgeModel } from "../../db/models";
 import * as rotation from "../../modules/paddock/paddock.rotation";
 import { QueryTypes } from "sequelize";
 import { paddockService } from "../../modules/paddock/paddock.service";
 import { garageService } from "../../modules/garage/garage.service";
 import { getScoreFields } from "../../modules/championship/scoreSummary";
-import * as badgeMigration from "../../database/migrations/2026102500-replace-founder-badge";
+import * as badgeMigration from "../../db/migrations/2026102500-replace-founder-badge";
 import { setupDb, resetDb, closeDb, createUser, createActiveSeason } from "./helpers";
 
 beforeAll(setupDb);

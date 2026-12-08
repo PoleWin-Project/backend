@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { SessionsController } from "./sessions.controller";
-import { requireRole } from "../../common/security/requireAuth";
-import { validateBody, validateQuery } from "../../common/middleware/validate";
+import { requireRole } from "../../lib/security/requireAuth";
+import { validateBody, validateQuery } from "../../lib/middleware/validate";
 import { CreateSessionDto, ListSessionsQueryDto, UpdateSessionDto } from "./sessions.dto";
 
 const router = Router();

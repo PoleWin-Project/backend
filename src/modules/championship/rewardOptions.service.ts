@@ -1,6 +1,6 @@
 import { Transaction } from "sequelize";
 import { logger } from "../../config/logger";
-import { PredictionModel, PredictionRewardOptionModel } from "../../database/models";
+import { PredictionModel, PredictionRewardOptionModel } from "../../db/models";
 import { OpenF1Service } from "../openf1/openf1.service";
 import {
     buildRewardOptions,

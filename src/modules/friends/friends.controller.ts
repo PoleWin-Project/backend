@@ -1,9 +1,9 @@
 import { withPublicAvatars } from "../paddock/publicAvatars";
 import { NextFunction, Request, Response } from "express";
 import { FriendsService } from "./friends.service";
-import { emitToUser } from "../../socket/ws.handler";
+import { emitToUser } from "../../realtime/ws.handler";
 import { notifyUser } from "../push/push.service";
-import { UserModel } from "../../database/models";
+import { UserModel } from "../../db/models";
 import { withSeasonPoints } from "../championship/scoreSummary";
 
 export class FriendsController {

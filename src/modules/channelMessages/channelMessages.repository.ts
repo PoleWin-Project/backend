@@ -1,5 +1,5 @@
 import { Op } from "sequelize";
-import { ChannelMessageModel, ChatChannelModel, UserModel } from "../../database/models";
+import { ChannelMessageModel, ChatChannelModel, UserModel } from "../../db/models";
 import { CreateChannelMessageInput, ListChannelMessagesQuery } from "./channelMessages.dto";
 
 export class ChannelMessagesRepository {

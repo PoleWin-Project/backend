@@ -1,6 +1,6 @@
 import { Op, QueryTypes, Transaction } from "sequelize";
-import { sequelize } from "../../database/sequelize";
-import { SeasonFinalStandingModel, SeasonModel } from "../../database/models";
+import { sequelize } from "../../db/sequelize";
+import { SeasonFinalStandingModel, SeasonModel } from "../../db/models";
 
 /** Code de la saison archivée qui regroupe l'ancien modèle à mises. */
 export const BETA_SEASON_CODE = "beta";

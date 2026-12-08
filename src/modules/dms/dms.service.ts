@@ -1,5 +1,5 @@
-import { httpErrors } from "../../common/errors/http";
-import { UserModel } from "../../database/models";
+import { httpErrors } from "../../lib/errors/http";
+import { UserModel } from "../../db/models";
 import { FriendsRepository } from "../friends/friends.repository";
 import { DmsRepository } from "./dms.repository";
 import { ListDmsQuery, SendDmInput } from "./dms.dto";

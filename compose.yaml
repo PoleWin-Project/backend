@@ -1,0 +1,48 @@
+# Stack de dev du back : API et Postgres.
+# Usage, depuis ce dossier : docker compose up -d
+# Le front se lance à part, sur le PC : voir le README racine.
+name: polewin
+
+services:
+  backend:
+    image: node:26-alpine
+    working_dir: /app
+    container_name: polewin-backend
+    init: true
+    command: sh -c "npm install --no-audit --no-fund && npm run migrate && npm run dev"
+    ports:
+      - "8000:8000"
+    environment:
+      NODE_ENV: development
+      # Remplace la valeur du .env : dans Docker, la base s'appelle postgres-db.
+      DATABASE_URL: postgresql://polewin:polewin@postgres-db:5432/polewindb
+    volumes:
+      - .:/app
+      # node_modules reste dans le conteneur : paquets compilés pour Linux.
+      - node_modules:/app/node_modules
+    restart: unless-stopped
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+
+  postgres-db:
+    image: postgres:16-alpine
+    container_name: polewin-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: polewindb
+      POSTGRES_USER: polewin
+      POSTGRES_PASSWORD: polewin
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U polewin -d polewindb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  node_modules:
+  postgres_data:

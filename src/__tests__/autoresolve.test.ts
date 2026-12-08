@@ -1,6 +1,6 @@
-jest.mock("../common/clients/openf1.client");
+jest.mock("../lib/clients/openf1.client");
 
-import { openf1Client } from "../common/clients/openf1.client";
+import { openf1Client } from "../lib/clients/openf1.client";
 import { autoResolve } from "../modules/predictions/predictions.autoresolve";
 
 const mockGet = openf1Client.get as jest.Mock;

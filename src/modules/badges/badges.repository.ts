@@ -1,5 +1,5 @@
 import { fn, col } from "sequelize";
-import { BadgeModel, UserBadgeModel, UserModel } from "../../database/models";
+import { BadgeModel, UserBadgeModel, UserModel } from "../../db/models";
 import { CreateBadgeInput, UpdateBadgeInput } from "./badges.dto";
 
 export class BadgesRepository {

@@ -1,5 +1,5 @@
 import { EventEmitter } from "events";
-import { openf1Client } from "../../common/clients/openf1.client";
+import { openf1Client } from "../../lib/clients/openf1.client";
 import {
     OpenF1Interval,
     OpenF1Lap,

@@ -1,6 +1,6 @@
 import { fn, col, literal } from "sequelize";
-import { httpErrors } from "../../common/errors/http";
-import { PronosticModel } from "../../database/models";
+import { httpErrors } from "../../lib/errors/http";
+import { PronosticModel } from "../../db/models";
 import { UsersRepository } from "./users.repository";
 import { isChampionshipMode } from "../../config/env";
 import { championshipService } from "../championship/championship.service";

@@ -1,8 +1,8 @@
 import { Router } from "express";
 import { AuthController } from "./auth.controller";
-import { validateBody } from "../../common/middleware/validate";
-import { requireAuth } from "../../common/security/requireAuth";
-import { authLimiter } from "../../common/middleware/rateLimiter";
+import { validateBody } from "../../lib/middleware/validate";
+import { requireAuth } from "../../lib/security/requireAuth";
+import { authLimiter } from "../../lib/middleware/rateLimiter";
 import {
     RegisterDto,
     LoginDto,

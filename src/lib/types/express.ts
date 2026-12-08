@@ -1,4 +1,4 @@
-import type { AuthUser } from "../common/security/auth.types";
+import type { AuthUser } from "../security/auth.types";
 
 declare global {
     namespace Express {

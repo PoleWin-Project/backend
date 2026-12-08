@@ -3,8 +3,8 @@
  * ⚠️ resetDb() VIDE les tables : n'est utilisable que sur une base `*_test`
  * (garanti par setup.db.js).
  */
-import { sequelize } from "../../database/sequelize";
-import { migrator } from "../../database/migrator";
+import { sequelize } from "../../db/sequelize";
+import { migrator } from "../../db/migrator";
 import {
     initModels,
     PredictionModel,
@@ -12,7 +12,7 @@ import {
     RaceSessionModel,
     SeasonModel,
     UserModel,
-} from "../../database/models";
+} from "../../db/models";
 
 let initialized = false;
 

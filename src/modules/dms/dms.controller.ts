@@ -2,7 +2,7 @@ import { withPublicAvatars } from "../paddock/publicAvatars";
 import { NextFunction, Request, Response } from "express";
 import { DmsService } from "./dms.service";
 import { ListDmsQuery } from "./dms.dto";
-import { emitToUser } from "../../socket/ws.handler";
+import { emitToUser } from "../../realtime/ws.handler";
 import { notifyUser } from "../push/push.service";
 
 export class DmsController {

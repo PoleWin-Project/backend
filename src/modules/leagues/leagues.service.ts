@@ -1,8 +1,8 @@
 import { randomInt } from "crypto";
 import { Transaction } from "sequelize";
-import { httpErrors } from "../../common/errors/http";
+import { httpErrors } from "../../lib/errors/http";
 import { isChampionshipMode } from "../../config/env";
-import { sequelize } from "../../database/sequelize";
+import { sequelize } from "../../db/sequelize";
 import { championshipService } from "../championship/championship.service";
 import { seasonsService } from "../seasons/seasons.service";
 import { LeaguesRepository } from "./leagues.repository";

@@ -12,9 +12,9 @@ import request from "supertest";
 import express, { Request, Response, NextFunction } from "express";
 import { SessionsService } from "../modules/sessions/sessions.service";
 import sessionsRoutes from "../modules/sessions/sessions.routes";
-import { errorHandler } from "../common/middleware/errorHandler";
-import { notFound } from "../common/middleware/notFound";
-import { AppError } from "../common/errors/AppError";
+import { errorHandler } from "../lib/middleware/errorHandler";
+import { notFound } from "../lib/middleware/notFound";
+import { AppError } from "../lib/errors/AppError";
 
 const MockedClass = SessionsService as jest.MockedClass<typeof SessionsService>;
 let svc: any;

@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import { AuthService } from "./auth.service";
 import { verifyGoogleToken, verifyAppleToken } from "./auth.social";
-import { withLinks, registerLinks, loginLinks } from "../../common/utils/hateoas";
+import { withLinks, registerLinks, loginLinks } from "../../lib/utils/hateoas";
 
 export class AuthController {
     constructor(private readonly authService = new AuthService()) {}

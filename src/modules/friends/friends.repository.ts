@@ -1,6 +1,6 @@
 import { Op } from "sequelize";
-import { FriendRequestModel, UserModel, ProfileModel } from "../../database/models";
-import { FriendRequestStatus } from "../../database/models/friendRequest.model";
+import { FriendRequestModel, UserModel, ProfileModel } from "../../db/models";
+import { FriendRequestStatus } from "../../db/models/friendRequest.model";
 
 const userAttrs  = ["id", "username"];
 const profileAttrs = ["avatarUrl", "displayName", "points"];

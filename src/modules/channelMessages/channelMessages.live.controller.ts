@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { ChatChannelModel } from "../../database/models";
+import { ChatChannelModel } from "../../db/models";
 import { chatLiveService } from "./channelMessages.live";
 
 const HEARTBEAT_MS = 15_000;

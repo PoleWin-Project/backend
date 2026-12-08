@@ -1,6 +1,6 @@
 import { Op, Transaction } from "sequelize";
-import { sequelize } from "../../database/sequelize";
-import { UserModel, ProfileModel } from "../../database/models";
+import { sequelize } from "../../db/sequelize";
+import { UserModel, ProfileModel } from "../../db/models";
 import { ListUsersQuery } from "./users.dto";
 
 export class UsersRepository {

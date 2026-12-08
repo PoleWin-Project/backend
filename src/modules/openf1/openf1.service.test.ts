@@ -1,8 +1,8 @@
 import { OpenF1Service } from "./openf1.service";
-import { openf1Client } from "../../common/clients/openf1.client";
+import { openf1Client } from "../../lib/clients/openf1.client";
 import { OpenF1Meeting, OpenF1Session, OpenF1Driver, OpenF1RaceControl } from "./openf1.types";
 
-jest.mock("../../common/clients/openf1.client", () => ({
+jest.mock("../../lib/clients/openf1.client", () => ({
     openf1Client: { get: jest.fn() },
 }));
 
