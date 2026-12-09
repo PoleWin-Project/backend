@@ -19,6 +19,20 @@ docker compose up -d     # API et Postgres, migrations appliquées au démarrage
 - Logs : `docker compose logs -f backend`
 - Arrêter : `docker compose down`
 
+## Image de production
+
+Construire l'image, puis exécuter les migrations comme étape distincte du
+déploiement, avant de démarrer l'API :
+
+```bash
+docker build -f Dockerfile.prod -t polewin-backend:prod .
+docker run --rm --env-file /chemin/vers/variables-prod polewin-backend:prod node dist/db/run-migrations.js up
+docker run --rm --env-file /chemin/vers/variables-prod -p 8000:8000 polewin-backend:prod
+```
+
+Les deux conteneurs doivent accéder à la même base PostgreSQL. L'API tourne
+avec l'utilisateur `node` et expose son état sur `/api/v1/health`.
+
 ## Commandes
 
 ```bash
