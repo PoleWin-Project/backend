@@ -3,7 +3,6 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import compression from 'compression';
-import pinoHttp from 'pino-http';
 import { env } from './config/env';
 import { logger } from './config/logger';
 import { swagger } from './config/swagger';
@@ -33,6 +32,7 @@ import { errorHandler } from './lib/middleware/errorHandler';
 import { notFound } from './lib/middleware/notFound';
 import { jwtAuth } from './lib/middleware/jwtAuth';
 import { apiLimiter } from './lib/middleware/rateLimiter';
+import { requestLogging } from './lib/middleware/requestLogging';
 import { rootLinks } from './lib/utils/hateoas';
 
 const API_V1 = '/api/v1';
@@ -40,13 +40,13 @@ const API_V1 = '/api/v1';
 export function createApp() {
   const app = express();
 
+  app.use(requestLogging(logger));
   app.use(compression());
   // Helmet retire aussi le header X-Powered-By, qui annonce Express.
   app.use(helmet());
-  app.use(cors({ origin: env.corsOrigin, credentials: true }));
+  app.use(cors({ origin: env.corsOrigin, credentials: true, exposedHeaders: ['X-Request-Id'] }));
   app.use('/badges', express.static(path.join(process.cwd(), 'public/badges')));
   app.use(express.json());
-  app.use(pinoHttp({ logger }));
   app.use(jwtAuth);
 
   app.get('/api', (_req, res) => {
