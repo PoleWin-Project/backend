@@ -1,23 +1,24 @@
-import { QueryTypes, Transaction } from "sequelize";
-import { sequelize } from "../../db/sequelize";
-import { LeagueMemberModel, LeagueModel, ProfileModel, UserModel } from "../../db/models";
-import type { LeagueScoringMode } from "./leagues.dto";
+import { QueryTypes, Transaction } from 'sequelize';
+import { sequelize } from '../../db/sequelize';
+import { LeagueMemberModel, LeagueModel, ProfileModel, UserModel } from '../../db/models';
+import type { LeagueScoringMode } from './leagues.dto';
 
 export interface LeagueSummaryRow {
-    id: number;
-    name: string;
-    ownerUserId: number;
-    seasonYear: number;
-    inviteCode: string;
-    scoringMode: LeagueScoringMode;
-    createdAt: Date;
-    memberCount: number;
-    ownerUsername: string;
+  id: number;
+  name: string;
+  ownerUserId: number;
+  seasonYear: number;
+  inviteCode: string;
+  scoringMode: LeagueScoringMode;
+  createdAt: Date;
+  memberCount: number;
+  ownerUsername: string;
 }
 
 export class LeaguesRepository {
-    async listForUser(userId: number): Promise<LeagueSummaryRow[]> {
-        return sequelize.query<LeagueSummaryRow>(`
+  async listForUser(userId: number): Promise<LeagueSummaryRow[]> {
+    return sequelize.query<LeagueSummaryRow>(
+      `
             SELECT l.id,
                    l.name,
                    l.owner_user_id AS "ownerUserId",
@@ -34,81 +35,105 @@ export class LeaguesRepository {
              WHERE mine.user_id = :userId
              GROUP BY l.id, owner.username
              ORDER BY l.created_at DESC, l.id DESC
-        `, { replacements: { userId }, type: QueryTypes.SELECT });
-    }
+        `,
+      { replacements: { userId }, type: QueryTypes.SELECT }
+    );
+  }
 
-    findById(id: number, transaction?: Transaction) {
-        return LeagueModel.findByPk(id, {
-            include: [{
-                model: UserModel,
-                as: "owner",
-                attributes: ["id", "username"],
-                include: [{ model: ProfileModel, as: "profile", attributes: ["displayName"] }],
-            }],
-            transaction,
-        });
-    }
+  findById(id: number, transaction?: Transaction) {
+    return LeagueModel.findByPk(id, {
+      include: [
+        {
+          model: UserModel,
+          as: 'owner',
+          attributes: ['id', 'username'],
+          include: [{ model: ProfileModel, as: 'profile', attributes: ['displayName'] }],
+        },
+      ],
+      transaction,
+    });
+  }
 
-    findByInviteCode(inviteCode: string, transaction?: Transaction) {
-        return LeagueModel.findOne({ where: { inviteCode }, transaction });
-    }
+  findByInviteCode(inviteCode: string, transaction?: Transaction) {
+    return LeagueModel.findOne({ where: { inviteCode }, transaction });
+  }
 
-    countOwned(ownerUserId: number, transaction?: Transaction) {
-        return LeagueModel.count({ where: { ownerUserId }, transaction });
-    }
+  countOwned(ownerUserId: number, transaction?: Transaction) {
+    return LeagueModel.count({ where: { ownerUserId }, transaction });
+  }
 
-    countMembers(leagueId: number, transaction?: Transaction) {
-        return LeagueMemberModel.count({ where: { leagueId }, transaction });
-    }
+  countMembers(leagueId: number, transaction?: Transaction) {
+    return LeagueMemberModel.count({ where: { leagueId }, transaction });
+  }
 
-    findMembership(leagueId: number, userId: number, transaction?: Transaction) {
-        return LeagueMemberModel.findOne({ where: { leagueId, userId }, transaction });
-    }
+  findMembership(leagueId: number, userId: number, transaction?: Transaction) {
+    return LeagueMemberModel.findOne({ where: { leagueId, userId }, transaction });
+  }
 
-    listMembers(leagueId: number) {
-        return LeagueMemberModel.findAll({
-            where: { leagueId },
-            attributes: ["id", "userId", "joinedAt", "pointsBaseline"],
-            include: [{
-                model: UserModel,
-                as: "user",
-                attributes: ["id", "username"],
-                include: [{
-                    model: ProfileModel,
-                    as: "profile",
-                    attributes: ["displayName", "avatarUrl", "points"],
-                }],
-            }],
-            order: [["joinedAt", "ASC"], ["userId", "ASC"]],
-        });
-    }
+  listMembers(leagueId: number) {
+    return LeagueMemberModel.findAll({
+      where: { leagueId },
+      attributes: ['id', 'userId', 'joinedAt', 'pointsBaseline'],
+      include: [
+        {
+          model: UserModel,
+          as: 'user',
+          attributes: ['id', 'username'],
+          include: [
+            {
+              model: ProfileModel,
+              as: 'profile',
+              attributes: ['displayName', 'avatarUrl', 'points'],
+            },
+          ],
+        },
+      ],
+      order: [
+        ['joinedAt', 'ASC'],
+        ['userId', 'ASC'],
+      ],
+    });
+  }
 
-    create(data: { name: string; ownerUserId: number; seasonYear: number; inviteCode: string; scoringMode: LeagueScoringMode }, transaction: Transaction) {
-        return LeagueModel.create(data, { transaction });
-    }
+  create(
+    data: {
+      name: string;
+      ownerUserId: number;
+      seasonYear: number;
+      inviteCode: string;
+      scoringMode: LeagueScoringMode;
+    },
+    transaction: Transaction
+  ) {
+    return LeagueModel.create(data, { transaction });
+  }
 
-    addMember(leagueId: number, userId: number, pointsBaseline: number, transaction: Transaction) {
-        return LeagueMemberModel.create({ leagueId, userId, pointsBaseline }, { transaction });
-    }
+  addMember(leagueId: number, userId: number, pointsBaseline: number, transaction: Transaction) {
+    return LeagueMemberModel.create({ leagueId, userId, pointsBaseline }, { transaction });
+  }
 
-    async getLegacyPoints(userId: number, transaction?: Transaction): Promise<number> {
-        const profile = await ProfileModel.findOne({ where: { userId }, attributes: ["points"], transaction });
-        return profile?.points ?? 0;
-    }
+  async getLegacyPoints(userId: number, transaction?: Transaction): Promise<number> {
+    const profile = await ProfileModel.findOne({
+      where: { userId },
+      attributes: ['points'],
+      transaction,
+    });
+    return profile?.points ?? 0;
+  }
 
-    async removeMember(leagueId: number, userId: number, transaction?: Transaction) {
-        return LeagueMemberModel.destroy({ where: { leagueId, userId }, transaction });
-    }
+  async removeMember(leagueId: number, userId: number, transaction?: Transaction) {
+    return LeagueMemberModel.destroy({ where: { leagueId, userId }, transaction });
+  }
 
-    async updateName(league: LeagueModel, name: string) {
-        return league.update({ name });
-    }
+  async updateName(league: LeagueModel, name: string) {
+    return league.update({ name });
+  }
 
-    async updateInviteCode(league: LeagueModel, inviteCode: string) {
-        return league.update({ inviteCode });
-    }
+  async updateInviteCode(league: LeagueModel, inviteCode: string) {
+    return league.update({ inviteCode });
+  }
 
-    async delete(league: LeagueModel) {
-        await league.destroy();
-    }
+  async delete(league: LeagueModel) {
+    await league.destroy();
+  }
 }

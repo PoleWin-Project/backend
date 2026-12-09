@@ -1,12 +1,12 @@
-import { z } from "zod";
+import { z } from 'zod';
 
 export const SendFriendRequestDto = z.object({
-    receiverId: z.number().int().positive(),
+  receiverId: z.number().int().positive(),
 });
 
 export const RespondFriendRequestDto = z.object({
-    action: z.enum(["accept", "decline"]),
+  action: z.enum(['accept', 'decline']),
 });
 
-export type SendFriendRequestInput   = z.infer<typeof SendFriendRequestDto>;
+export type SendFriendRequestInput = z.infer<typeof SendFriendRequestDto>;
 export type RespondFriendRequestInput = z.infer<typeof RespondFriendRequestDto>;

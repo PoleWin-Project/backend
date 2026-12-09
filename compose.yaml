@@ -11,7 +11,7 @@ services:
     init: true
     command: sh -c "npm install --no-audit --no-fund && npm run migrate && npm run dev"
     ports:
-      - "8000:8000"
+      - '8000:8000'
     environment:
       NODE_ENV: development
       # Remplace la valeur du .env : dans Docker, la base s'appelle postgres-db.
@@ -34,11 +34,11 @@ services:
       POSTGRES_USER: polewin
       POSTGRES_PASSWORD: polewin
     ports:
-      - "5432:5432"
+      - '5432:5432'
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U polewin -d polewindb"]
+      test: ['CMD-SHELL', 'pg_isready -U polewin -d polewindb']
       interval: 5s
       timeout: 5s
       retries: 10

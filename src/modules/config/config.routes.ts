@@ -1,5 +1,5 @@
-import { Router } from "express";
-import { env } from "../../config/env";
+import { Router } from 'express';
+import { env } from '../../config/env';
 
 /**
  * Configuration publique lue par l'application au démarrage : lui permet d'afficher
@@ -7,12 +7,12 @@ import { env } from "../../config/env";
  */
 const router = Router();
 
-router.get("/config", (_req, res) => {
-    res.json({
-        status: "ok",
-        scoringModel: env.scoringModel,
-        predictionsFrozen: env.predictionsFrozen,
-    });
+router.get('/config', (_req, res) => {
+  res.json({
+    status: 'ok',
+    scoringModel: env.scoringModel,
+    predictionsFrozen: env.predictionsFrozen,
+  });
 });
 
 export default router;
