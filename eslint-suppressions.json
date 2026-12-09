@@ -209,14 +209,19 @@
       "count": 6
     }
   },
+  "src/modules/predictions/predictions.resolution.service.test.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 14
+    }
+  },
   "src/modules/predictions/predictions.service.test.ts": {
     "@typescript-eslint/no-explicit-any": {
-      "count": 24
+      "count": 10
     }
   },
   "src/modules/predictions/predictions.service.ts": {
     "@typescript-eslint/no-explicit-any": {
-      "count": 9
+      "count": 6
     }
   },
   "src/modules/raceSessions/raceSessions.controller.ts": {
