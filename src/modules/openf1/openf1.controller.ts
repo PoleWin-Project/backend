@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import { OpenF1Service } from './openf1.service';
 import { RaceSessionsRepository } from '../raceSessions/raceSessions.repository';
 import { ChatChannelsService } from '../chatChannels/chatChannels.service';
+import { parseStringParam } from '../../lib/utils/params';
 
 export class OpenF1Controller {
   constructor(
@@ -333,7 +334,7 @@ export class OpenF1Controller {
     try {
       const pit = await this.service.getPitStopsByTeam(
         Number(req.params.sessionKey),
-        req.params.teamName
+        parseStringParam(req.params.teamName, 'team name')
       );
       res.json({ status: 'ok', pit });
     } catch (e) {
@@ -345,7 +346,7 @@ export class OpenF1Controller {
     try {
       const stints = await this.service.getStintsByTeam(
         Number(req.params.sessionKey),
-        req.params.teamName
+        parseStringParam(req.params.teamName, 'team name')
       );
       res.json({ status: 'ok', stints });
     } catch (e) {
@@ -357,7 +358,7 @@ export class OpenF1Controller {
     try {
       const radio = await this.service.getTeamRadioByTeam(
         Number(req.params.sessionKey),
-        req.params.teamName
+        parseStringParam(req.params.teamName, 'team name')
       );
       res.json({ status: 'ok', radio });
     } catch (e) {
