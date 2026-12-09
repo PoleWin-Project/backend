@@ -33,6 +33,13 @@ docker run --rm --env-file /chemin/vers/variables-prod -p 8000:8000 polewin-back
 Les deux conteneurs doivent accéder à la même base PostgreSQL. L'API tourne
 avec l'utilisateur `node` et expose son état sur `/api/v1/health`.
 
+## Module pronostics
+
+`predictions.service.ts` garde l'interface utilisée par les routes et le scheduler.
+La saisie est dans `predictions.entry.service.ts`, l'attribution des résultats
+dans `predictions.resolution.service.ts` et le suivi des résultats officiels
+dans `predictions.reconciliation.service.ts`.
+
 ## Commandes
 
 ```bash
