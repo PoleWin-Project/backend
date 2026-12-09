@@ -5,6 +5,7 @@
   "main": "src/server.ts",
   "scripts": {
     "dev": "nodemon --watch src --ext ts,json --exec \"ts-node\" src/server.ts",
+    "dev:preprod": "infisical run --env=dev -- npm run dev",
     "build": "tsc -p tsconfig.json",
     "lint": "eslint .",
     "format": "prettier --write .",
