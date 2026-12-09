@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { trace } from '@opentelemetry/api';
 import { RequestHandler } from 'express';
 import pinoHttp from 'pino-http';
 import { Logger } from 'pino';
@@ -10,6 +11,7 @@ export function requestLogging(logger: Logger): RequestHandler[] {
       const requestId = randomUUID();
       req.id = requestId;
       res.setHeader('X-Request-Id', requestId);
+      trace.getActiveSpan()?.setAttribute('polewin.request_id', requestId);
       requestContext.run({ requestId }, next);
     },
     pinoHttp({

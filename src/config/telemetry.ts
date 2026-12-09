@@ -2,9 +2,12 @@ import type { IncomingMessage } from 'http';
 import { NodeSDK } from '@opentelemetry/sdk-node';
 import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-proto';
 import { OTLPMetricExporter } from '@opentelemetry/exporter-metrics-otlp-proto';
+import { OTLPLogExporter } from '@opentelemetry/exporter-logs-otlp-proto';
 import { PeriodicExportingMetricReader } from '@opentelemetry/sdk-metrics';
+import { BatchLogRecordProcessor } from '@opentelemetry/sdk-logs';
 import { HttpInstrumentation } from '@opentelemetry/instrumentation-http';
 import { ExpressInstrumentation } from '@opentelemetry/instrumentation-express';
+import { PinoInstrumentation } from '@opentelemetry/instrumentation-pino';
 import { env } from './env';
 
 const IGNORED_PATHS = new Set(['/health', '/api/v1/health']);
@@ -34,7 +37,7 @@ export function createTelemetry() {
         exportIntervalMillis: 60_000,
       }),
     ],
-    logRecordProcessors: [],
+    logRecordProcessors: [new BatchLogRecordProcessor({ exporter: new OTLPLogExporter() })],
     instrumentations: [
       new HttpInstrumentation({
         ignoreIncomingRequestHook: isIgnoredRequest,
@@ -42,6 +45,7 @@ export function createTelemetry() {
         redactedQueryParamsServer: REDACTED_QUERY_PARAMS,
       }),
       new ExpressInstrumentation(),
+      new PinoInstrumentation(),
     ],
   });
 }
