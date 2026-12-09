@@ -28,6 +28,12 @@ const EnvSchema = z.object({
   // Sentry
   SENTRY_DSN: z.string().url().optional(),
 
+  OTEL_EXPORTER_OTLP_ENDPOINT: z.string().url().optional(),
+  OTEL_EXPORTER_OTLP_HEADERS: z.string().optional(),
+  OTEL_EXPORTER_OTLP_PROTOCOL: z.enum(['http/protobuf']).optional(),
+  OTEL_SERVICE_NAME: z.string().min(1).default('polewin-back'),
+  OTEL_RESOURCE_ATTRIBUTES: z.string().optional(),
+
   // Resend (email)
   RESEND_API_KEY: z.string().optional(),
   SMTP_FROM: z.string().default('PoleWin <no-reply@polewin.fr>'),
@@ -79,6 +85,8 @@ export const env = {
   openf1Username: d.OPENF1_USERNAME,
   openf1Password: d.OPENF1_PASSWORD,
   sentryDsn: d.SENTRY_DSN,
+  otelEnabled: Boolean(d.OTEL_EXPORTER_OTLP_ENDPOINT),
+  otelServiceName: d.OTEL_SERVICE_NAME,
   resendApiKey: d.RESEND_API_KEY,
   emailFrom: d.SMTP_FROM,
   appUrl: d.APP_URL,
