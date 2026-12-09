@@ -19,6 +19,11 @@ docker compose up -d     # API et Postgres, migrations appliquées au démarrage
 - Logs : `docker compose logs -f backend`
 - Arrêter : `docker compose down`
 
+Chaque réponse contient un header `X-Request-Id`. La même valeur apparaît dans
+les logs de la requête sous `requestId`; après authentification, seul `userId`
+identifie le joueur. Les emails, mots de passe, tokens et cookies sont masqués.
+Le log HTTP ne contient pas les paramètres de l'URL.
+
 ## Commandes
 
 ```bash

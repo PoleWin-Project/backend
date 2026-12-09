@@ -9,6 +9,9 @@ info:
         Obtenez un token via `POST /api/v1/auth/login` ou `POST /api/v1/auth/register`,
         puis rafraîchissez-le via `POST /api/v1/auth/refresh` (refresh token 7 jours).
 
+        Chaque réponse contient `X-Request-Id`, à utiliser pour retrouver les logs
+        de la requête sans transmettre de données personnelles.
+
 servers:
     - url: http://localhost:8000
       description: Serveur local

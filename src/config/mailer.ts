@@ -6,10 +6,7 @@ const resend = env.resendApiKey ? new Resend(env.resendApiKey) : null;
 
 export async function sendMail(opts: { to: string; subject: string; html: string; text?: string }) {
   if (!resend) {
-    logger.info(
-      { to: opts.to, subject: opts.subject },
-      '📧 [DEV] Email not sent (no RESEND_API_KEY)'
-    );
+    logger.info('[DEV] Email not sent (no RESEND_API_KEY)');
     return;
   }
 
