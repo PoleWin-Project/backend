@@ -37,11 +37,12 @@ npm run migrate:status   # migrations exécutées et en attente
 | Environnement | Base | Sert à | `DATABASE_URL` |
 |---|---|---|---|
 | dev | Postgres du `compose.yaml` | développer en local | `.env`, voir `.env.example` |
-| preprod | Neon, branche `preprod` | tester un déploiement sans risque | Infisical, environnement `preprod` |
-| prod | Neon, branche `production` | l'app des joueurs | Infisical, environnement `prod` |
+| preprod | Neon, branche `preprod` | tester un déploiement sans risque | Infisical, environnement Development (`dev`) |
+| prod | Neon, branche `production` | l'app des joueurs | Infisical, environnement Production (`prod`) |
 
 - Le projet Neon est en région UE (Francfort), pour le RGPD.
 - La branche Neon `preprod` est créée en *schema only* depuis `production` : aucune donnée réelle de joueur, seulement des données fictives.
+- L'environnement Infisical Development (`dev`) pointe sur la preprod Neon, pas sur le Postgres local. En local, le back lit le `.env`, sans Infisical.
 - Le back lit uniquement `DATABASE_URL` (`src/config/env.ts`). En preprod et en prod, prendre l'URL Neon avec pooling (hôte en `-pooler`, `sslmode=require`).
 - Les migrations de prod passent par le déploiement. Ne jamais lancer `npm run migrate` sur la prod à la main.
 
