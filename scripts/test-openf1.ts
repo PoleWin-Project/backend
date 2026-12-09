@@ -2,7 +2,7 @@
  * Script de test OpenF1 avec retries et fallback.
  *
  * Usage :
- *   ./node_modules/.bin/ts-node scripts/test-openf1.ts
+ *   npx tsx scripts/test-openf1.ts
  */
 
 import 'dotenv/config';

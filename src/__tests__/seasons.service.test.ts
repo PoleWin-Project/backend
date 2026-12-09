@@ -1,11 +1,11 @@
-jest.mock('../db/models', () => ({
+jest.mock('@/db/models/index.js', () => ({
   SeasonModel: { findAll: jest.fn() },
   SeasonFinalStandingModel: { findAll: jest.fn() },
 }));
-jest.mock('../db/sequelize', () => ({ sequelize: { query: jest.fn() } }));
-import { SeasonModel, SeasonFinalStandingModel } from '../db/models';
-import { sequelize } from '../db/sequelize';
-import { seasonsService } from '../modules/seasons/seasons.service';
+jest.mock('@/db/sequelize.js', () => ({ sequelize: { query: jest.fn() } }));
+import { SeasonModel, SeasonFinalStandingModel } from '@/db/models/index.js';
+import { sequelize } from '@/db/sequelize.js';
+import { seasonsService } from '@/modules/seasons/seasons.service.js';
 
 beforeEach(() => {
   jest.resetAllMocks();

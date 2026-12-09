@@ -1,7 +1,7 @@
 import { Op } from 'sequelize';
-import { logger } from '../../config/logger';
-import { RaceSessionModel } from '../../db/models';
-import { broadcastToAll } from '../push/push.service';
+import { logger } from '@/config/logger.js';
+import { RaceSessionModel } from '@/db/models/index.js';
+import { broadcastToAll } from '@/modules/push/push.service.js';
 
 const INTERVAL_MS = 2 * 60 * 1000; // toutes les 2 minutes
 const LEAD_MS = 10 * 60 * 1000; // prévenir jusqu'à 10 min avant le départ

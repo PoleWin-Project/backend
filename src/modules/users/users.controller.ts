@@ -1,12 +1,12 @@
-import { withPublicAvatars } from '../paddock/publicAvatars';
+import { withPublicAvatars } from '@/modules/paddock/publicAvatars.js';
 import { Request, Response, NextFunction } from 'express';
-import { UsersService } from './users.service';
-import { withLinks, meLinks, publicProfileLinks } from '../../lib/utils/hateoas';
-import { ListUsersQuery } from './users.dto';
-import { withSeasonPoints } from '../championship/scoreSummary';
-import { seasonsService } from '../seasons/seasons.service';
+import { UsersService } from '@/modules/users/users.service.js';
+import { withLinks, meLinks, publicProfileLinks } from '@/lib/utils/hateoas.js';
+import { ListUsersQuery } from '@/modules/users/users.dto.js';
+import { withSeasonPoints } from '@/modules/championship/scoreSummary.js';
+import { seasonsService } from '@/modules/seasons/seasons.service.js';
 
-import { paddockService } from '../paddock/paddock.service';
+import { paddockService } from '@/modules/paddock/paddock.service.js';
 
 export class UsersController {
   constructor(private readonly service = new UsersService()) {}

@@ -1,4 +1,10 @@
-import { withLinks, meLinks, publicProfileLinks, registerLinks, loginLinks } from './hateoas';
+import {
+  withLinks,
+  meLinks,
+  publicProfileLinks,
+  registerLinks,
+  loginLinks,
+} from '@/lib/utils/hateoas.js';
 
 describe('withLinks()', () => {
   it('fusionne data et _links', () => {

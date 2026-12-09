@@ -1,8 +1,8 @@
-import { httpErrors } from '../../lib/errors/http';
-import { AppError } from '../../lib/errors/AppError';
-import { logger } from '../../config/logger';
-import { OpenF1Service } from '../openf1/openf1.service';
-import { GamesService } from '../games/games.service';
+import { httpErrors } from '@/lib/errors/http.js';
+import { AppError } from '@/lib/errors/AppError.js';
+import { logger } from '@/config/logger.js';
+import { OpenF1Service } from '@/modules/openf1/openf1.service.js';
+import { GamesService } from '@/modules/games/games.service.js';
 
 // ── Types ───────────────────────────────────────────────────────────────────
 

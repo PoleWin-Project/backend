@@ -8,8 +8,8 @@ import {
   Association,
   BelongsToGetAssociationMixin,
 } from 'sequelize';
-import type { UserModel } from './User.model';
-import type { ChatChannelModel } from './chatChannel.model';
+import type { UserModel } from '@/db/models/User.model.js';
+import type { ChatChannelModel } from '@/db/models/chatChannel.model.js';
 
 export class ChannelMessageModel extends Model<
   InferAttributes<ChannelMessageModel>,

@@ -1,8 +1,8 @@
 import { Router, Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
-import { requireAuth } from '../../lib/security/requireAuth';
-import { validateQuery } from '../../lib/middleware/validate';
-import { garageService } from './garage.service';
+import { requireAuth } from '@/lib/security/requireAuth.js';
+import { validateQuery } from '@/lib/middleware/validate.js';
+import { garageService } from '@/modules/garage/garage.service.js';
 
 /**
  * Crédits Garage (monnaie cosmétique). Lecture seule pour l'instant :

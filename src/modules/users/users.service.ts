@@ -1,11 +1,11 @@
 import { fn, col } from 'sequelize';
-import { httpErrors } from '../../lib/errors/http';
-import { PronosticModel } from '../../db/models';
-import { UsersRepository } from './users.repository';
-import { isChampionshipMode } from '../../config/env';
-import { championshipService } from '../championship/championship.service';
-import { FriendsRepository } from '../friends/friends.repository';
-import { AdminUpdateUserInput, ListUsersQuery, UpdateMeInput } from './users.dto';
+import { httpErrors } from '@/lib/errors/http.js';
+import { PronosticModel } from '@/db/models/index.js';
+import { UsersRepository } from '@/modules/users/users.repository.js';
+import { isChampionshipMode } from '@/config/env.js';
+import { championshipService } from '@/modules/championship/championship.service.js';
+import { FriendsRepository } from '@/modules/friends/friends.repository.js';
+import { AdminUpdateUserInput, ListUsersQuery, UpdateMeInput } from '@/modules/users/users.dto.js';
 
 export class UsersService {
   constructor(

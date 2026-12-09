@@ -1,5 +1,5 @@
-import { httpErrors } from './http';
-import { AppError } from './AppError';
+import { httpErrors } from '@/lib/errors/http.js';
+import { AppError } from '@/lib/errors/AppError.js';
 
 describe('httpErrors', () => {
   it('badRequest — 400', () => {

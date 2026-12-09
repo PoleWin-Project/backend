@@ -1,5 +1,5 @@
-import { env } from '../../config/env';
-import { logger } from '../../config/logger';
+import { env } from '@/config/env.js';
+import { logger } from '@/config/logger.js';
 
 const BASE_URL = 'https://api.openf1.org/v1';
 const TOKEN_URL = 'https://api.openf1.org/token';

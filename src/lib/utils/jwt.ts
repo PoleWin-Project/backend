@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
-import { AuthUser } from '../security/auth.types';
-import { env } from '../../config/env';
+import { AuthUser } from '@/lib/security/auth.types.js';
+import { env } from '@/config/env.js';
 
 export function signAccessToken(payload: AuthUser) {
   return jwt.sign(payload, env.jwtSecret, { expiresIn: '15m' });

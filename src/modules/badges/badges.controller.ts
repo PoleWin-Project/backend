@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { BadgesService } from './badges.service';
+import { BadgesService } from '@/modules/badges/badges.service.js';
 
 export class BadgesController {
   constructor(private readonly service = new BadgesService()) {}

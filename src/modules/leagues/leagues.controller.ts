@@ -1,9 +1,13 @@
 import { NextFunction, Request, Response } from 'express';
-import { UserModel } from '../../db/models';
-import { withPublicAvatars } from '../paddock/publicAvatars';
-import { notifyUser } from '../push/push.service';
-import { CreateLeagueInput, JoinLeagueInput, UpdateLeagueInput } from './leagues.dto';
-import { LeaguesService } from './leagues.service';
+import { UserModel } from '@/db/models/index.js';
+import { withPublicAvatars } from '@/modules/paddock/publicAvatars.js';
+import { notifyUser } from '@/modules/push/push.service.js';
+import {
+  CreateLeagueInput,
+  JoinLeagueInput,
+  UpdateLeagueInput,
+} from '@/modules/leagues/leagues.dto.js';
+import { LeaguesService } from '@/modules/leagues/leagues.service.js';
 
 export class LeaguesController {
   constructor(private readonly service = new LeaguesService()) {}

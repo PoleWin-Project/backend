@@ -1,5 +1,5 @@
-import { getDbClient } from '../../db/pg.client';
-import { appVersion } from '../../config/version';
+import { getDbClient } from '@/db/pg.client.js';
+import { appVersion } from '@/config/version.js';
 
 export function getHealth() {
   const mem = process.memoryUsage();

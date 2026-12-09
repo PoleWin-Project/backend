@@ -9,8 +9,8 @@ import {
   BelongsToGetAssociationMixin,
   HasManyGetAssociationsMixin,
 } from 'sequelize';
-import type { RaceSessionModel } from './raceSession.model';
-import type { ChannelMessageModel } from './channelMessage.model';
+import type { RaceSessionModel } from '@/db/models/raceSession.model.js';
+import type { ChannelMessageModel } from '@/db/models/channelMessage.model.js';
 
 export class ChatChannelModel extends Model<
   InferAttributes<ChatChannelModel>,

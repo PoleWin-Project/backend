@@ -1,8 +1,8 @@
-jest.mock('../modules/paddock/paddock.service', () => ({
+jest.mock('@/modules/paddock/paddock.service.js', () => ({
   paddockService: { appearances: jest.fn() },
 }));
-import { paddockService } from '../modules/paddock/paddock.service';
-import { withPublicAvatars } from '../modules/paddock/publicAvatars';
+import { paddockService } from '@/modules/paddock/paddock.service.js';
+import { withPublicAvatars } from '@/modules/paddock/publicAvatars.js';
 
 beforeEach(() => jest.clearAllMocks());
 

@@ -1,6 +1,10 @@
 import { EventEmitter } from 'events';
 import { Request, Response } from 'express';
-import { openf1LiveService, LiveStream, LivePayload } from './openf1.live.service';
+import {
+  openf1LiveService,
+  LiveStream,
+  LivePayload,
+} from '@/modules/openf1/openf1.live.service.js';
 
 const HEARTBEAT_MS = 15_000;
 

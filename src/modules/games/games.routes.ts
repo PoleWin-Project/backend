@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { GamesController } from './games.controller';
-import { requireAuth } from '../../lib/security/requireAuth';
+import { GamesController } from '@/modules/games/games.controller.js';
+import { requireAuth } from '@/lib/security/requireAuth.js';
 
 const router = Router();
 const controller = new GamesController();

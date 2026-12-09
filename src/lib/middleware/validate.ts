@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { ZodError, ZodSchema } from 'zod';
-import { httpErrors } from '../errors/http';
+import { httpErrors } from '@/lib/errors/http.js';
 
 /**
  * N'expose jamais la structure interne de Zod au client. Le premier message

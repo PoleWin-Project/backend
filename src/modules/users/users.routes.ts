@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { UsersController } from './users.controller';
-import { requireAuth, requireRole } from '../../lib/security/requireAuth';
-import { validateBody, validateQuery } from '../../lib/middleware/validate';
-import { AdminUpdateUserDto, ListUsersQueryDto, UpdateMeDto } from './users.dto';
+import { UsersController } from '@/modules/users/users.controller.js';
+import { requireAuth, requireRole } from '@/lib/security/requireAuth.js';
+import { validateBody, validateQuery } from '@/lib/middleware/validate.js';
+import { AdminUpdateUserDto, ListUsersQueryDto, UpdateMeDto } from '@/modules/users/users.dto.js';
 
 const router = Router();
 const controller = new UsersController();

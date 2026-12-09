@@ -1,9 +1,9 @@
-import { withPublicAvatars } from '../paddock/publicAvatars';
+import { withPublicAvatars } from '@/modules/paddock/publicAvatars.js';
 import { NextFunction, Request, Response } from 'express';
-import { DmsService } from './dms.service';
-import { ListDmsQuery } from './dms.dto';
-import { emitToUser } from '../../realtime/ws.handler';
-import { notifyUser } from '../push/push.service';
+import { DmsService } from '@/modules/dms/dms.service.js';
+import { ListDmsQuery } from '@/modules/dms/dms.dto.js';
+import { emitToUser } from '@/realtime/ws.handler.js';
+import { notifyUser } from '@/modules/push/push.service.js';
 
 export class DmsController {
   constructor(private readonly service = new DmsService()) {}

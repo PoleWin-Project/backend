@@ -1,9 +1,9 @@
 import { WebSocketServer, WebSocket } from 'ws';
 import { Server as HttpServer } from 'http';
 import { parse } from 'url';
-import { verifyAccessToken } from '../lib/utils/jwt';
-import { AuthUser } from '../lib/security/auth.types';
-import { logger } from '../config/logger';
+import { verifyAccessToken } from '@/lib/utils/jwt.js';
+import { AuthUser } from '@/lib/security/auth.types.js';
+import { logger } from '@/config/logger.js';
 
 // userId → set of open sockets
 const userSockets = new Map<number, Set<WebSocket>>();

@@ -1,12 +1,12 @@
 import { EventEmitter } from 'events';
-import { openf1Client } from '../../lib/clients/openf1.client';
+import { openf1Client } from '@/lib/clients/openf1.client.js';
 import {
   OpenF1Interval,
   OpenF1Lap,
   OpenF1Position,
   OpenF1RaceControl,
   OpenF1Session,
-} from './openf1.types';
+} from '@/modules/openf1/openf1.types.js';
 
 const POLL_MS = {
   session: 30_000,

@@ -1,12 +1,12 @@
-import { SessionsRepository } from './sessions.repository';
-import { PredictionModel, RaceSessionModel } from '../../db/models';
-import { OpenF1Session } from '../openf1/openf1.types';
+import { SessionsRepository } from '@/modules/sessions/sessions.repository.js';
+import { PredictionModel, RaceSessionModel } from '@/db/models/index.js';
+import { OpenF1Session } from '@/modules/openf1/openf1.types.js';
 
-jest.mock('../../db/models', () => ({
+jest.mock('@/db/models/index.js', () => ({
   RaceSessionModel: { findOrCreate: jest.fn() },
   PredictionModel: { update: jest.fn(), findOrCreate: jest.fn() },
 }));
-jest.mock('../../db/sequelize', () => ({
+jest.mock('@/db/sequelize.js', () => ({
   sequelize: { transaction: jest.fn(async (fn) => fn({ transaction: true })) },
 }));
 

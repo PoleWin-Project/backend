@@ -1,12 +1,12 @@
 import { randomInt } from 'crypto';
 import { Transaction } from 'sequelize';
-import { httpErrors } from '../../lib/errors/http';
-import { isChampionshipMode } from '../../config/env';
-import { sequelize } from '../../db/sequelize';
-import { championshipService } from '../championship/championship.service';
-import { seasonsService } from '../seasons/seasons.service';
-import { LeaguesRepository } from './leagues.repository';
-import type { LeagueScoringMode } from './leagues.dto';
+import { httpErrors } from '@/lib/errors/http.js';
+import { isChampionshipMode } from '@/config/env.js';
+import { sequelize } from '@/db/sequelize.js';
+import { championshipService } from '@/modules/championship/championship.service.js';
+import { seasonsService } from '@/modules/seasons/seasons.service.js';
+import { LeaguesRepository } from '@/modules/leagues/leagues.repository.js';
+import type { LeagueScoringMode } from '@/modules/leagues/leagues.dto.js';
 
 const INVITE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const MAX_OWNED_LEAGUES = 10;

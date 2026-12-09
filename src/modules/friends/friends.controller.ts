@@ -1,10 +1,10 @@
-import { withPublicAvatars } from '../paddock/publicAvatars';
+import { withPublicAvatars } from '@/modules/paddock/publicAvatars.js';
 import { NextFunction, Request, Response } from 'express';
-import { FriendsService } from './friends.service';
-import { emitToUser } from '../../realtime/ws.handler';
-import { notifyUser } from '../push/push.service';
-import { UserModel } from '../../db/models';
-import { withSeasonPoints } from '../championship/scoreSummary';
+import { FriendsService } from '@/modules/friends/friends.service.js';
+import { emitToUser } from '@/realtime/ws.handler.js';
+import { notifyUser } from '@/modules/push/push.service.js';
+import { UserModel } from '@/db/models/index.js';
+import { withSeasonPoints } from '@/modules/championship/scoreSummary.js';
 
 export class FriendsController {
   constructor(private readonly service = new FriendsService()) {}

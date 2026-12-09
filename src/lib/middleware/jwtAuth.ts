@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
-import { verifyAccessToken } from '../utils/jwt';
-import type { AuthUser } from '../security/auth.types';
+import { verifyAccessToken } from '@/lib/utils/jwt.js';
+import type { AuthUser } from '@/lib/security/auth.types.js';
 
 export function jwtAuth(req: Request, _res: Response, next: NextFunction) {
   const header = req.headers.authorization;

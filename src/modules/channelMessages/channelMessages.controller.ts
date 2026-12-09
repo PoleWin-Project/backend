@@ -1,8 +1,8 @@
-import { withPublicAvatars } from '../paddock/publicAvatars';
+import { withPublicAvatars } from '@/modules/paddock/publicAvatars.js';
 import { NextFunction, Request, Response } from 'express';
-import { httpErrors } from '../../lib/errors/http';
-import { ListChannelMessagesQuery } from './channelMessages.dto';
-import { ChannelMessagesService } from './channelMessages.service';
+import { httpErrors } from '@/lib/errors/http.js';
+import { ListChannelMessagesQuery } from '@/modules/channelMessages/channelMessages.dto.js';
+import { ChannelMessagesService } from '@/modules/channelMessages/channelMessages.service.js';
 
 function parsePositiveInt(value: string, field: string) {
   const n = Number(value);

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { env } from '../../config/env';
+import { env } from '@/config/env.js';
 
 /**
  * Configuration publique lue par l'application au démarrage : lui permet d'afficher

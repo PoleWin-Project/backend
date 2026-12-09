@@ -1,6 +1,6 @@
-import { OpenF1Service } from '../openf1/openf1.service';
-import { SessionsRepository } from '../sessions/sessions.repository';
-import { logger } from '../../config/logger';
+import { OpenF1Service } from '@/modules/openf1/openf1.service.js';
+import { SessionsRepository } from '@/modules/sessions/sessions.repository.js';
+import { logger } from '@/config/logger.js';
 
 export class SyncService {
   constructor(private readonly openf1 = new OpenF1Service()) {}

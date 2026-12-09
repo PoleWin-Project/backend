@@ -1,9 +1,9 @@
-import { UserModel } from '../../db/models';
-import { httpErrors } from '../../lib/errors/http';
-import { BadgesRepository } from './badges.repository';
-import { CreateBadgeInput, UpdateBadgeInput } from './badges.dto';
-import { notifyUser } from '../push/push.service';
-import { emitToUser } from '../../realtime/ws.handler';
+import { UserModel } from '@/db/models/index.js';
+import { httpErrors } from '@/lib/errors/http.js';
+import { BadgesRepository } from '@/modules/badges/badges.repository.js';
+import { CreateBadgeInput, UpdateBadgeInput } from '@/modules/badges/badges.dto.js';
+import { notifyUser } from '@/modules/push/push.service.js';
+import { emitToUser } from '@/realtime/ws.handler.js';
 
 export class BadgesService {
   constructor(private readonly repo = new BadgesRepository()) {}

@@ -1,5 +1,8 @@
-import { ChatChannelModel, RaceSessionModel } from '../../db/models';
-import { CreateChatChannelInput, ListChatChannelsQuery } from './chatChannels.dto';
+import { ChatChannelModel, RaceSessionModel } from '@/db/models/index.js';
+import {
+  CreateChatChannelInput,
+  ListChatChannelsQuery,
+} from '@/modules/chatChannels/chatChannels.dto.js';
 
 export class ChatChannelsRepository {
   findById(id: number) {

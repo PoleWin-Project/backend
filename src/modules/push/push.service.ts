@@ -1,6 +1,6 @@
 import { Expo, ExpoPushMessage, ExpoPushTicket } from 'expo-server-sdk';
-import { PushRepository } from './push.repository';
-import { logger } from '../../config/logger';
+import { PushRepository } from '@/modules/push/push.repository.js';
+import { logger } from '@/config/logger.js';
 
 const expo = new Expo();
 const repo = new PushRepository();

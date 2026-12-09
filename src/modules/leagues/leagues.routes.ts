@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { validateBody } from '../../lib/middleware/validate';
-import { requireAuth } from '../../lib/security/requireAuth';
-import { LeaguesController } from './leagues.controller';
-import { CreateLeagueDto, JoinLeagueDto, UpdateLeagueDto } from './leagues.dto';
+import { validateBody } from '@/lib/middleware/validate.js';
+import { requireAuth } from '@/lib/security/requireAuth.js';
+import { LeaguesController } from '@/modules/leagues/leagues.controller.js';
+import { CreateLeagueDto, JoinLeagueDto, UpdateLeagueDto } from '@/modules/leagues/leagues.dto.js';
 
 const router = Router();
 const ctrl = new LeaguesController();

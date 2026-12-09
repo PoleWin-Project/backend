@@ -8,7 +8,7 @@ import {
   Association,
   BelongsToGetAssociationMixin,
 } from 'sequelize';
-import type { UserModel } from './User.model';
+import type { UserModel } from '@/db/models/User.model.js';
 
 export class DirectMessageModel extends Model<
   InferAttributes<DirectMessageModel>,

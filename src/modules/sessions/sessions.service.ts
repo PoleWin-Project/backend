@@ -1,10 +1,14 @@
-import { httpErrors } from '../../lib/errors/http';
-import { SessionsRepository } from './sessions.repository';
-import { CreateSessionInput, ListSessionsQuery, UpdateSessionInput } from './sessions.dto';
-import { OpenF1Service } from '../openf1/openf1.service';
+import { httpErrors } from '@/lib/errors/http.js';
+import { SessionsRepository } from '@/modules/sessions/sessions.repository.js';
+import {
+  CreateSessionInput,
+  ListSessionsQuery,
+  UpdateSessionInput,
+} from '@/modules/sessions/sessions.dto.js';
+import { OpenF1Service } from '@/modules/openf1/openf1.service.js';
 
-import { logger } from '../../config/logger';
-import { countPronosticsForSession } from '../predictions/predictions.repository';
+import { logger } from '@/config/logger.js';
+import { countPronosticsForSession } from '@/modules/predictions/predictions.repository.js';
 
 export class SessionsService {
   private refreshedAt = 0;

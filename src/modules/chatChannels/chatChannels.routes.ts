@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { validateQuery } from '../../lib/middleware/validate';
-import { ListChatChannelsQueryDto } from './chatChannels.dto';
-import { ChatChannelsController } from './chatChannels.controller';
+import { validateQuery } from '@/lib/middleware/validate.js';
+import { ListChatChannelsQueryDto } from '@/modules/chatChannels/chatChannels.dto.js';
+import { ChatChannelsController } from '@/modules/chatChannels/chatChannels.controller.js';
 
 const router = Router();
 const controller = new ChatChannelsController();

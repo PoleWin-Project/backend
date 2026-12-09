@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { requireAuth } from '../../lib/security/requireAuth';
-import { validateQuery } from '../../lib/middleware/validate';
-import { LeaderboardQueryDto } from './leaderboard.dto';
-import { LeaderboardController } from './leaderboard.controller';
+import { requireAuth } from '@/lib/security/requireAuth.js';
+import { validateQuery } from '@/lib/middleware/validate.js';
+import { LeaderboardQueryDto } from '@/modules/leaderboard/leaderboard.dto.js';
+import { LeaderboardController } from '@/modules/leaderboard/leaderboard.controller.js';
 
 const router = Router();
 const ctrl = new LeaderboardController();

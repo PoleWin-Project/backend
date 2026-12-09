@@ -1,4 +1,4 @@
-import { isResultCandidateConfirmed } from './predictionResultState';
+import { isResultCandidateConfirmed } from '@/modules/predictions/predictionResultState.js';
 
 describe("stabilisation d'un résultat officiel", () => {
   const firstSeen = new Date('2026-11-07T20:20:00.000Z');

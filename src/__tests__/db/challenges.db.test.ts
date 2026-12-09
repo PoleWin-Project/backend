@@ -1,21 +1,21 @@
-jest.mock('../../modules/push/push.service', () => ({
+jest.mock('@/modules/push/push.service.js', () => ({
   notifyUser: jest.fn(),
   broadcastToAll: jest.fn(),
   PushService: jest.fn(),
 }));
 import request from 'supertest';
-import { createApp } from '../../app';
-import { signAccessToken } from '../../lib/utils/jwt';
-import { env } from '../../config/env';
+import { createApp } from '@/app.js';
+import { signAccessToken } from '@/lib/utils/jwt.js';
+import { env } from '@/config/env.js';
 import {
   GamePlayModel,
   GarageTransactionModel,
   PredictionModel,
   PronosticModel,
   ProfileModel,
-} from '../../db/models';
-import { ChallengesService, weekWindow } from '../../modules/challenges/challenges.service';
-import { garageService } from '../../modules/garage/garage.service';
+} from '@/db/models/index.js';
+import { ChallengesService, weekWindow } from '@/modules/challenges/challenges.service.js';
+import { garageService } from '@/modules/garage/garage.service.js';
 import {
   setupDb,
   resetDb,
@@ -23,7 +23,7 @@ import {
   createUser,
   createActiveSeason,
   createOpenPrediction,
-} from './helpers';
+} from '@/__tests__/db/helpers.js';
 
 const service = new ChallengesService();
 beforeAll(setupDb);

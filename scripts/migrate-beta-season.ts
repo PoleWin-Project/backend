@@ -3,10 +3,10 @@
  * Cf. MIGRATION_SIMULATED_GAMBLING_PLAN.md (§9, §10, §15) à la racine du monorepo.
  *
  * USAGE (depuis backend/, base LOCALE uniquement par défaut) :
- *   npx ts-node scripts/migrate-beta-season.ts                 # dry-run (défaut) : tout est exécuté
+ *   npx tsx scripts/migrate-beta-season.ts                     # dry-run (défaut) : tout est exécuté
  *                                                              # dans une transaction puis ANNULÉ
- *   npx ts-node scripts/migrate-beta-season.ts --apply         # exécute réellement
- *   npx ts-node scripts/migrate-beta-season.ts --rollback      # annule une bascule appliquée
+ *   npx tsx scripts/migrate-beta-season.ts --apply             # exécute réellement
+ *   npx tsx scripts/migrate-beta-season.ts --rollback          # annule une bascule appliquée
  *
  * Options :
  *   --season-code=2026 --season-name="Saison 2026"   saison active à ouvrir
@@ -34,7 +34,7 @@
  */
 import 'dotenv/config';
 import { QueryTypes, Transaction } from 'sequelize';
-import { sequelize } from '../src/db/sequelize';
+import { sequelize } from '@/db/sequelize.js';
 
 // ── Paramètres ───────────────────────────────────────────────────────────────
 

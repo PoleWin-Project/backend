@@ -1,4 +1,4 @@
-import { paddockService } from './paddock.service';
+import { paddockService } from '@/modules/paddock/paddock.service.js';
 
 /** Enrichit uniquement les identités publiques déjà présentes dans la réponse.
  * Aucun accès à d'autres profils ; une seule lecture pour tous les équipements. */

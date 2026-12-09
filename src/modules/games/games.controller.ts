@@ -1,6 +1,6 @@
-import { withPublicAvatars } from '../paddock/publicAvatars';
+import { withPublicAvatars } from '@/modules/paddock/publicAvatars.js';
 import { Request, Response, NextFunction } from 'express';
-import { GamesService } from './games.service';
+import { GamesService } from '@/modules/games/games.service.js';
 
 export class GamesController {
   constructor(private readonly service = new GamesService()) {}

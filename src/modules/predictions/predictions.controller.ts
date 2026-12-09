@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { PredictionsService } from './predictions.service';
+import { PredictionsService } from '@/modules/predictions/predictions.service.js';
 
 export class PredictionsController {
   constructor(private readonly service = new PredictionsService()) {}
@@ -166,7 +166,7 @@ export class PredictionsController {
 
   sync = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { SyncService } = await import('./sync.service');
+      const { SyncService } = await import('@/modules/predictions/sync.service.js');
       const syncService = new SyncService();
       const year = req.body.year || new Date().getFullYear();
       const result = await syncService.syncSeason(year);

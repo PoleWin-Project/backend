@@ -1,6 +1,6 @@
 import { fn, col } from 'sequelize';
-import { BadgeModel, UserBadgeModel, UserModel } from '../../db/models';
-import { CreateBadgeInput, UpdateBadgeInput } from './badges.dto';
+import { BadgeModel, UserBadgeModel, UserModel } from '@/db/models/index.js';
+import { CreateBadgeInput, UpdateBadgeInput } from '@/modules/badges/badges.dto.js';
 
 export class BadgesRepository {
   /** Catalogue visible (les badges masqués — ancienne mécanique de mise — sont exclus). */

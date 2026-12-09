@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
-import { OpenF1Service } from './openf1.service';
-import { RaceSessionsRepository } from '../raceSessions/raceSessions.repository';
-import { ChatChannelsService } from '../chatChannels/chatChannels.service';
+import { OpenF1Service } from '@/modules/openf1/openf1.service.js';
+import { RaceSessionsRepository } from '@/modules/raceSessions/raceSessions.repository.js';
+import { ChatChannelsService } from '@/modules/chatChannels/chatChannels.service.js';
 
 export class OpenF1Controller {
   constructor(

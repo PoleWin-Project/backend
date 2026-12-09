@@ -8,8 +8,8 @@ import {
   Association,
   HasManyGetAssociationsMixin,
 } from 'sequelize';
-import type { BadgeRuleModel } from './badgeRule.model';
-import type { UserBadgeModel } from './userBadge.model';
+import type { BadgeRuleModel } from '@/db/models/badgeRule.model.js';
+import type { UserBadgeModel } from '@/db/models/userBadge.model.js';
 
 export class BadgeModel extends Model<
   InferAttributes<BadgeModel>,

@@ -1,4 +1,4 @@
-import { AppError } from './AppError';
+import { AppError } from '@/lib/errors/AppError.js';
 
 export const httpErrors = {
   badRequest: (msg = 'Bad request', code = 'BAD_REQUEST') => new AppError(400, msg, code),

@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { requireAuth } from '../../lib/security/requireAuth';
-import { validateBody } from '../../lib/middleware/validate';
-import { RegisterPushTokenDto, RemovePushTokenDto } from './push.dto';
-import { PushController } from './push.controller';
+import { requireAuth } from '@/lib/security/requireAuth.js';
+import { validateBody } from '@/lib/middleware/validate.js';
+import { RegisterPushTokenDto, RemovePushTokenDto } from '@/modules/push/push.dto.js';
+import { PushController } from '@/modules/push/push.controller.js';
 
 const router = Router();
 const ctrl = new PushController();

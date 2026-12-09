@@ -33,6 +33,14 @@ docker run --rm --env-file /chemin/vers/variables-prod -p 8000:8000 polewin-back
 Les deux conteneurs doivent accéder à la même base PostgreSQL. L'API tourne
 avec l'utilisateur `node` et expose son état sur `/api/v1/health`.
 
+## Modules TypeScript
+
+Le back utilise les modules ESM. Les imports `@/` pointent vers `src/` : `tsx`
+les résout en développement, Jest les mappe dans les tests et `npm run build`
+réécrit les imports en chemins JavaScript utilisables par Node dans `dist/`.
+Les imports TypeScript utilisent le suffixe `.js` requis par NodeNext.
+Le format de test reste Jest jusqu'à US-72.
+
 ## Commandes
 
 ```bash

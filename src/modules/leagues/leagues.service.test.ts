@@ -1,27 +1,27 @@
-jest.mock('../../db/sequelize', () => ({
+jest.mock('@/db/sequelize.js', () => ({
   sequelize: {
     transaction: jest.fn((cb: (tx: object) => unknown) => cb({})),
   },
 }));
 
 const mockIsChampionshipMode = jest.fn(() => true);
-jest.mock('../../config/env', () => ({
+jest.mock('@/config/env.js', () => ({
   isChampionshipMode: () => mockIsChampionshipMode(),
 }));
 
 const mockGetActiveSeason = jest.fn();
-jest.mock('../seasons/seasons.service', () => ({
+jest.mock('@/modules/seasons/seasons.service.js', () => ({
   seasonsService: { getActiveSeason: (...args: unknown[]) => mockGetActiveSeason(...args) },
 }));
 
 const mockGetActiveSeasonPoints = jest.fn();
-jest.mock('../championship/championship.service', () => ({
+jest.mock('@/modules/championship/championship.service.js', () => ({
   championshipService: {
     getActiveSeasonPoints: (...args: unknown[]) => mockGetActiveSeasonPoints(...args),
   },
 }));
 
-import { LeaguesService } from './leagues.service';
+import { LeaguesService } from '@/modules/leagues/leagues.service.js';
 
 const repo = {
   listForUser: jest.fn(),

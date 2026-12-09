@@ -8,8 +8,8 @@ import {
   Association,
   BelongsToGetAssociationMixin,
 } from 'sequelize';
-import type { UserModel } from './User.model';
-import type { BadgeModel } from './badge.model';
+import type { UserModel } from '@/db/models/User.model.js';
+import type { BadgeModel } from '@/db/models/badge.model.js';
 
 export class UserBadgeModel extends Model<
   InferAttributes<UserBadgeModel>,

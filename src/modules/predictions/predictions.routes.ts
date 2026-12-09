@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { PredictionsController } from './predictions.controller';
-import { requireAuth, requireRole } from '../../lib/security/requireAuth';
-import { validateBody, validateQuery } from '../../lib/middleware/validate';
-import { pronosticLimiter } from '../../lib/middleware/rateLimiter';
+import { PredictionsController } from '@/modules/predictions/predictions.controller.js';
+import { requireAuth, requireRole } from '@/lib/security/requireAuth.js';
+import { validateBody, validateQuery } from '@/lib/middleware/validate.js';
+import { pronosticLimiter } from '@/lib/middleware/rateLimiter.js';
 import {
   CreatePredictionDto,
   ListMyPronosticsDto,
@@ -10,7 +10,7 @@ import {
   ResolveDto,
   UpdatePredictionDto,
   UpdatePronosticDto,
-} from './predictions.dto';
+} from '@/modules/predictions/predictions.dto.js';
 
 const router = Router();
 const ctrl = new PredictionsController();

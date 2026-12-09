@@ -1,4 +1,4 @@
-import { SessionsService } from './sessions.service';
+import { SessionsService } from '@/modules/sessions/sessions.service.js';
 
 const mockRepo = {
   findAll: jest.fn(),
@@ -9,18 +9,18 @@ const mockRepo = {
   upsertFromOpenF1: jest.fn(),
 };
 
-jest.mock('./sessions.repository', () => ({
+jest.mock('@/modules/sessions/sessions.repository.js', () => ({
   SessionsRepository: jest.fn().mockImplementation(() => mockRepo),
 }));
 
 // Garde-fou anti-cascade : nombre de pronostics rattachés à la session supprimée.
 const mockCountPronostics = jest.fn().mockResolvedValue(0);
-jest.mock('../predictions/predictions.repository', () => ({
+jest.mock('@/modules/predictions/predictions.repository.js', () => ({
   countPronosticsForSession: (...args: unknown[]) => mockCountPronostics(...args),
 }));
 
 const mockGetSessions = jest.fn();
-jest.mock('../openf1/openf1.service', () => ({
+jest.mock('@/modules/openf1/openf1.service.js', () => ({
   OpenF1Service: jest.fn().mockImplementation(() => ({ getSessions: mockGetSessions })),
 }));
 

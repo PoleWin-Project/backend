@@ -1,7 +1,7 @@
 import { Op, Transaction } from 'sequelize';
-import { sequelize } from '../../db/sequelize';
-import { UserModel, ProfileModel } from '../../db/models';
-import { ListUsersQuery } from './users.dto';
+import { sequelize } from '@/db/sequelize.js';
+import { UserModel, ProfileModel } from '@/db/models/index.js';
+import { ListUsersQuery } from '@/modules/users/users.dto.js';
 
 export class UsersRepository {
   async findById(userId: number, tx?: Transaction) {

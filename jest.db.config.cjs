@@ -9,11 +9,16 @@
  * @type {import('jest').Config}
  */
 module.exports = {
-  preset: 'ts-jest',
+  transform: { '^.+\\.tsx?$': ['ts-jest', { tsconfig: '<rootDir>/tsconfig.jest.json' }] },
+  moduleNameMapper: {
+    '^@/(.*)\\.js$': '<rootDir>/src/$1.ts',
+    '^@/(.*)$': '<rootDir>/src/$1',
+    '^(\\.{1,2}/.*)\\.js$': '$1',
+  },
   testEnvironment: 'node',
   testMatch: ['**/*.db.test.ts'],
   clearMocks: true,
-  setupFiles: ['<rootDir>/src/__tests__/db/setup.db.js'],
+  setupFiles: ['<rootDir>/src/__tests__/db/setup.db.cjs'],
   forceExit: true,
   testTimeout: 30000,
 };

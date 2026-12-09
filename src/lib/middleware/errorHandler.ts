@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from 'express';
 import * as Sentry from '@sentry/node';
-import { AppError } from '../errors/AppError';
-import { logger } from '../../config/logger';
+import { AppError } from '@/lib/errors/AppError.js';
+import { logger } from '@/config/logger.js';
 
 export function errorHandler(err: any, _req: Request, res: Response, _next: NextFunction) {
   if (err instanceof AppError) {
