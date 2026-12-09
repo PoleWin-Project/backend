@@ -1,4 +1,4 @@
-import { fn, col, literal } from "sequelize";
+import { fn, col } from "sequelize";
 import { httpErrors } from "../../lib/errors/http";
 import { PronosticModel } from "../../db/models";
 import { UsersRepository } from "./users.repository";

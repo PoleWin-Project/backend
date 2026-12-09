@@ -126,9 +126,9 @@ interface RaceControlEvent {
     driver_number: number | null;
 }
 
-let drivers     = new Map<number, DriverInfo>();
+const drivers     = new Map<number, DriverInfo>();
 let positions   = new Map<number, Position>();
-let bestLaps    = new Map<number, Lap>();
+const bestLaps    = new Map<number, Lap>();
 let rcEvents: RaceControlEvent[] = [];
 let lastRcDate: string | null = null;
 let lastLapDate: string | null = null;

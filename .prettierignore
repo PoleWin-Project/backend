@@ -1,0 +1,4 @@
+*.md
+swagger.yaml
+package-lock.json
+src/db/migrations/

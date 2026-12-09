@@ -1,4 +1,4 @@
-import { Op, literal, col, fn } from "sequelize";
+import { Op } from "sequelize";
 import { DirectMessageModel, UserModel, ProfileModel } from "../../db/models";
 import { ListDmsQuery } from "./dms.dto";
 

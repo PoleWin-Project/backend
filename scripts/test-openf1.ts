@@ -101,7 +101,7 @@ async function apiGet<T>(path: string, token: string | null, params?: Record<str
             const body = await res.text();
             console.log(`  ❌ ${path} → ${res.status}: ${body.slice(0, 200)}`);
             return null;
-        } catch (err: any) {
+        } catch {
             if (attempt < MAX_RETRIES) {
                 console.log(`  ⚠️  ${path} erreur réseau (tentative ${attempt}/${MAX_RETRIES})… retry`);
                 await sleep(RETRY_DELAY_MS);

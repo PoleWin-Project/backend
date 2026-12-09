@@ -44,3 +44,9 @@ Nom de branche avec la carte Trello : `feature/us-89-titre-court`.
 - Pas de nouveau dossier ni de nouvelle dépendance sans en parler dans la PR.
 - Aucun secret dans le code, les commits ou les messages.
 - Les règles de branche de GitHub bloquent le push direct et le merge sans approbation.
+
+## Qualité du code
+
+- `npm run lint` applique les règles TypeScript recommandées.
+- `npm run format` applique la configuration Prettier du front au code du back.
+- `eslint-suppressions.json` recense les violations antérieures à US-71. Après en avoir corrigé, lancer `npx eslint . --prune-suppressions`.
