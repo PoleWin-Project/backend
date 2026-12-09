@@ -1,3 +1,4 @@
+import { shutdownTelemetry } from './config/telemetry';
 import './lib/types/express';
 
 import * as Sentry from '@sentry/node';
@@ -14,7 +15,7 @@ import { setupWsServer } from './realtime/ws.handler';
 import { getSessionsService } from './modules/sessions/sessions.service';
 
 if (env.sentryDsn) {
-  Sentry.init({ dsn: env.sentryDsn, environment: env.nodeEnv });
+  Sentry.init({ dsn: env.sentryDsn, environment: env.nodeEnv, skipOpenTelemetrySetup: true });
   logger.info('Sentry initialized');
 }
 
@@ -66,6 +67,7 @@ async function bootstrap() {
       try {
         await sequelize.close();
         logger.info('Database connection closed');
+        await shutdownTelemetry();
         process.exit(0);
       } catch (err) {
         logger.error({ err }, 'Error during shutdown');
