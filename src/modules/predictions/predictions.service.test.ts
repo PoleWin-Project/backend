@@ -1,6 +1,9 @@
+const mockTx = { LOCK: { UPDATE: "UPDATE" } };
+
 jest.mock("../../db/sequelize", () => ({
     sequelize: {
-        transaction: jest.fn((cb: (tx: object) => unknown) => cb({})),
+        transaction: jest.fn((cb: (tx: object) => unknown) => cb(mockTx)),
+        query: jest.fn(async (sql: string) => sql.includes("RETURNING id") ? [{ id: "1" }] : []),
     },
 }));
 
@@ -13,6 +16,8 @@ const mockRepo = {
     delete:                            jest.fn(),
     findPronosticByUserAndPrediction:  jest.fn(),
     findAllPronosticsForPrediction:    jest.fn(),
+    findPronosticsForResolution:       jest.fn(),
+    countPronostics:                   jest.fn(),
     findMyPronostics:                  jest.fn(),
     findMyPronosticsForSession:        jest.fn(),
     findProfileByUserId:               jest.fn(),
@@ -21,6 +26,8 @@ const mockRepo = {
 
 jest.mock("./predictions.repository", () => ({
     PredictionsRepository: jest.fn().mockImplementation(() => mockRepo),
+    OPEN_PRONOSTIC_STATUSES: ["draft", "submitted", "awaiting_verification"],
+    RESOLVABLE_STATUSES: ["submitted", "awaiting_verification"],
 }));
 
 jest.mock("./predictions.autoresolve", () => ({
@@ -32,15 +39,24 @@ jest.mock("../push/push.service", () => ({
     notifyUser: jest.fn(),
 }));
 
+jest.mock("../../realtime/ws.handler", () => ({
+    emitToUser: jest.fn(),
+}));
+
 import { PredictionsService } from "./predictions.service";
 import { autoResolve } from "./predictions.autoresolve";
+import { PredictionModel, PronosticModel } from "../../db/models";
 const mockAutoResolve = autoResolve as jest.Mock;
+const mockPredictionFindByPk = jest.spyOn(PredictionModel, "findByPk");
+const mockPredictionUpdate = jest.spyOn(PredictionModel, "update");
+const mockPronosticUpdate = jest.spyOn(PronosticModel, "update");
 
 describe("PredictionsService", () => {
     let service: PredictionsService;
 
     beforeEach(() => {
         service = new PredictionsService();
+        mockRepo.countPronostics.mockResolvedValue(0);
     });
 
     // ── CRUD ────────────────────────────────────────────────────────────────────
@@ -154,6 +170,13 @@ describe("PredictionsService", () => {
 
             await expect(service.delete(99)).rejects.toMatchObject({ statusCode: 404 });
         });
+
+        it("refuses deletion when pronostics exist", async () => {
+            mockRepo.countPronostics.mockResolvedValue(1);
+
+            await expect(service.delete(1)).rejects.toMatchObject({ statusCode: 409 });
+            expect(mockRepo.delete).not.toHaveBeenCalled();
+        });
     });
 
     // ── placePronostic ──────────────────────────────────────────────────────────
@@ -175,8 +198,8 @@ describe("PredictionsService", () => {
         it("debits points and creates pronostic", async () => {
             const result = await service.placePronostic(1, 1, { value: "VER", pointsStaked: 50 });
 
-            expect(fakeProfile.update).toHaveBeenCalledWith({ points: 50 }, { transaction: {} });
-            expect(mockRepo.createPronosticWithDetail).toHaveBeenCalledWith(1, 1, 50, "VER", 2, {});
+            expect(fakeProfile.update).toHaveBeenCalledWith({ points: 50 }, { transaction: mockTx });
+            expect(mockRepo.createPronosticWithDetail).toHaveBeenCalledWith(1, 1, 50, "VER", 2, mockTx);
             expect(result).toBe(fakePronostic);
         });
 
@@ -215,6 +238,8 @@ describe("PredictionsService", () => {
         it("refunds points and destroys pronostic", async () => {
             const fakeDetail = { destroy: jest.fn().mockResolvedValue(undefined) };
             const fakePronostic = {
+                status: "submitted",
+                scoringModel: "legacy_stake",
                 pointsStaked: 30,
                 detail: fakeDetail,
                 destroy: jest.fn().mockResolvedValue(undefined),
@@ -227,9 +252,9 @@ describe("PredictionsService", () => {
 
             await service.cancelPronostic(1, 1);
 
-            expect(fakeProfile.update).toHaveBeenCalledWith({ points: 100 }, { transaction: {} });
-            expect(fakeDetail.destroy).toHaveBeenCalledWith({ transaction: {} });
-            expect(fakePronostic.destroy).toHaveBeenCalledWith({ transaction: {} });
+            expect(fakeProfile.update).toHaveBeenCalledWith({ points: 100 }, { transaction: mockTx });
+            expect(fakeDetail.destroy).toHaveBeenCalledWith({ transaction: mockTx });
+            expect(fakePronostic.destroy).toHaveBeenCalledWith({ transaction: mockTx });
         });
 
         it("throws 422 when prediction is closed", async () => {
@@ -252,10 +277,18 @@ describe("PredictionsService", () => {
     describe("resolve", () => {
         const fakePred = { id: 1, type: "RACE_WINNER", session: { idCourseExternal: 9000 }, update: jest.fn().mockResolvedValue({}) } as any;
 
+        beforeEach(() => {
+            mockPredictionFindByPk.mockResolvedValue(fakePred);
+            mockPronosticUpdate.mockResolvedValue([0]);
+            mockPredictionUpdate.mockResolvedValue([0]);
+        });
+
         const makePronostic = (value: string) => ({
+            id:          1,
             userId:      1,
             pointsStaked: 100,
             status:      "submitted",
+            scoringModel: "legacy_stake",
             detail:      { value, multiplier: 2 },
             update:      jest.fn().mockResolvedValue({}),
         });
@@ -266,19 +299,19 @@ describe("PredictionsService", () => {
             const fakeProfile = { points: 0, update: jest.fn().mockResolvedValue({}) } as any;
 
             mockRepo.findById.mockResolvedValue(fakePred);
-            mockRepo.findAllPronosticsForPrediction.mockResolvedValue([winner, loser] as any);
+            mockRepo.findPronosticsForResolution.mockResolvedValue([winner, loser] as any);
             mockRepo.findProfileByUserId.mockResolvedValue(fakeProfile);
 
             const result = await service.resolve(1, { winningValue: "VER" });
 
             expect(winner.update).toHaveBeenCalledWith(
-                { status: "won", pointsEarned: 200 }, { transaction: {} },
+                { status: "won", pointsEarned: 200, resolvedAt: expect.any(Date) }, { transaction: mockTx },
             );
             expect(loser.update).toHaveBeenCalledWith(
-                { status: "lost", pointsEarned: 0 }, { transaction: {} },
+                { status: "lost", pointsEarned: 0, resolvedAt: expect.any(Date) }, { transaction: mockTx },
             );
-            expect(fakeProfile.update).toHaveBeenCalledWith({ points: 200 }, { transaction: {} });
-            expect(result).toMatchObject({ resolved: 2, winningValue: "VER" });
+            expect(fakeProfile.update).toHaveBeenCalledWith({ points: 200 }, { transaction: mockTx });
+            expect(result).toMatchObject({ resolved: 2, winningValue: "VER", resultStatus: "provisional" });
         });
 
         // Test : Un pronostic PODIUM avec le bon ordre exact applique le multiplicateur x4
@@ -288,16 +321,17 @@ describe("PredictionsService", () => {
             const fakeProfile = { points: 0, update: jest.fn().mockResolvedValue({}) } as any;
 
             mockRepo.findById.mockResolvedValue(predPodium);
-            mockRepo.findAllPronosticsForPrediction.mockResolvedValue([exactWinner] as any);
+            mockPredictionFindByPk.mockResolvedValue(predPodium);
+            mockRepo.findPronosticsForResolution.mockResolvedValue([exactWinner] as any);
             mockRepo.findProfileByUserId.mockResolvedValue(fakeProfile);
 
             const result = await service.resolve(2, { winningValue: "VER,HAM,LEC" });
 
             // 100 points misés * 4 (multiplicateur pour l'ordre exact) = 400 points gagnés
             expect(exactWinner.update).toHaveBeenCalledWith(
-                { status: "won", pointsEarned: 400 }, { transaction: {} },
+                { status: "won", pointsEarned: 400, resolvedAt: expect.any(Date) }, { transaction: mockTx },
             );
-            expect(fakeProfile.update).toHaveBeenCalledWith({ points: 400 }, { transaction: {} });
+            expect(fakeProfile.update).toHaveBeenCalledWith({ points: 400 }, { transaction: mockTx });
             expect(result).toMatchObject({ resolved: 1, winningValue: "VER,HAM,LEC" });
         });
 
@@ -308,16 +342,17 @@ describe("PredictionsService", () => {
             const fakeProfile = { points: 0, update: jest.fn().mockResolvedValue({}) } as any;
 
             mockRepo.findById.mockResolvedValue(predPodium);
-            mockRepo.findAllPronosticsForPrediction.mockResolvedValue([partialWinner] as any);
+            mockPredictionFindByPk.mockResolvedValue(predPodium);
+            mockRepo.findPronosticsForResolution.mockResolvedValue([partialWinner] as any);
             mockRepo.findProfileByUserId.mockResolvedValue(fakeProfile);
 
             const result = await service.resolve(2, { winningValue: "VER,HAM,LEC" });
 
             // 100 points misés * 2 (multiplicateur de base conservé) = 200 points gagnés
             expect(partialWinner.update).toHaveBeenCalledWith(
-                { status: "won", pointsEarned: 200 }, { transaction: {} },
+                { status: "won", pointsEarned: 200, resolvedAt: expect.any(Date) }, { transaction: mockTx },
             );
-            expect(fakeProfile.update).toHaveBeenCalledWith({ points: 200 }, { transaction: {} });
+            expect(fakeProfile.update).toHaveBeenCalledWith({ points: 200 }, { transaction: mockTx });
             expect(result).toMatchObject({ resolved: 1, winningValue: "VER,HAM,LEC" });
         });
 
@@ -328,51 +363,56 @@ describe("PredictionsService", () => {
             const fakeProfile = { points: 0, update: jest.fn().mockResolvedValue({}) } as any;
 
             mockRepo.findById.mockResolvedValue(predPodium);
-            mockRepo.findAllPronosticsForPrediction.mockResolvedValue([loser] as any);
+            mockPredictionFindByPk.mockResolvedValue(predPodium);
+            mockRepo.findPronosticsForResolution.mockResolvedValue([loser] as any);
             mockRepo.findProfileByUserId.mockResolvedValue(fakeProfile);
 
             const result = await service.resolve(2, { winningValue: "VER,HAM,LEC" });
 
             // Le pronostic est perdu, 0 point gagné
             expect(loser.update).toHaveBeenCalledWith(
-                { status: "lost", pointsEarned: 0 }, { transaction: {} },
+                { status: "lost", pointsEarned: 0, resolvedAt: expect.any(Date) }, { transaction: mockTx },
             );
             expect(fakeProfile.update).not.toHaveBeenCalled();
             expect(result).toMatchObject({ resolved: 1, winningValue: "VER,HAM,LEC" });
         });
 
         it("sets awaiting_verification when auto-resolve returns null", async () => {
-            const pronostic = makePronostic("VER");
             mockRepo.findById.mockResolvedValue(fakePred);
-            mockRepo.findAllPronosticsForPrediction.mockResolvedValue([pronostic] as any);
             mockAutoResolve.mockResolvedValue(null);
+            mockPronosticUpdate.mockResolvedValue([1]);
 
             const result = await service.resolve(1, {});
 
-            expect(pronostic.update).toHaveBeenCalledWith(
-                { status: "awaiting_verification" }, { transaction: {} },
+            expect(mockPronosticUpdate).toHaveBeenCalledWith(
+                { status: "awaiting_verification" }, { where: { predictionId: 1, status: "submitted" } },
             );
             expect(result).toMatchObject({ resolved: 0, awaiting: 1, winningValue: null });
         });
 
-        it("auto-resolves when no winningValue provided", async () => {
+        it("auto-resolves a stable official result", async () => {
             const pronostic = makePronostic("VER");
             const fakeProfile = { points: 0, update: jest.fn().mockResolvedValue({}) } as any;
+            const candidatePred = {
+                ...fakePred,
+                candidateWinningValue: "VER",
+                candidateSeenAt: new Date(Date.now() - 6 * 60_000),
+            };
 
-            mockRepo.findById.mockResolvedValue(fakePred);
-            mockRepo.findAllPronosticsForPrediction.mockResolvedValue([pronostic] as any);
+            mockRepo.findById.mockResolvedValue(candidatePred);
+            mockPredictionFindByPk.mockResolvedValue(candidatePred);
+            mockRepo.findPronosticsForResolution.mockResolvedValue([pronostic] as any);
             mockRepo.findProfileByUserId.mockResolvedValue(fakeProfile);
             mockAutoResolve.mockResolvedValue("VER");
 
             const result = await service.resolve(1, {});
 
             expect(mockAutoResolve).toHaveBeenCalledWith("RACE_WINNER", 9000);
-            expect(result).toMatchObject({ resolved: 1, winningValue: "VER" });
+            expect(result).toMatchObject({ resolved: 1, winningValue: "VER", resultStatus: "provisional" });
         });
 
         it("throws 422 when no winningValue and no OpenF1 session key", async () => {
             mockRepo.findById.mockResolvedValue({ id: 1, type: "RACE_WINNER", session: null });
-            mockRepo.findAllPronosticsForPrediction.mockResolvedValue([]);
 
             await expect(service.resolve(1, {})).rejects.toMatchObject({ statusCode: 422 });
         });
