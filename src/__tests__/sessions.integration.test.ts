@@ -1,12 +1,13 @@
-jest.mock("../modules/sessions/sessions.service", () => ({
-    SessionsService: jest.fn().mockImplementation(function (this: any) {
+jest.mock("../modules/sessions/sessions.service", () => {
+    const SessionsService = jest.fn().mockImplementation(function (this: any) {
         this.list    = jest.fn();
         this.getById = jest.fn();
         this.create  = jest.fn();
         this.update  = jest.fn();
         this.delete  = jest.fn();
-    }),
-}));
+    });
+    return { SessionsService, getSessionsService: () => new SessionsService() };
+});
 
 import request from "supertest";
 import express, { Request, Response, NextFunction } from "express";
