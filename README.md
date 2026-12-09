@@ -29,7 +29,29 @@ npm run build            # compilation
 npm run lint             # analyse statique
 npm run format           # formatage du code
 npm run migrate          # migrations
+npm run migrate:status   # migrations exécutées et en attente
 ```
+
+## Bases de données
+
+| Environnement | Base | Sert à | `DATABASE_URL` |
+|---|---|---|---|
+| dev | Postgres du `compose.yaml` | développer en local | `.env`, voir `.env.example` |
+| preprod | Neon, branche `preprod` | tester un déploiement sans risque | Infisical, environnement `preprod` |
+| prod | Neon, branche `production` | l'app des joueurs | Infisical, environnement `prod` |
+
+- Le projet Neon est en région UE (Francfort), pour le RGPD.
+- La branche Neon `preprod` est créée en *schema only* depuis `production` : aucune donnée réelle de joueur, seulement des données fictives.
+- Le back lit uniquement `DATABASE_URL` (`src/config/env.ts`). En preprod et en prod, prendre l'URL Neon avec pooling (hôte en `-pooler`, `sslmode=require`).
+- Les migrations de prod passent par le déploiement. Ne jamais lancer `npm run migrate` sur la prod à la main.
+
+```bash
+npm run migrate:preprod          # applique les migrations sur preprod
+npm run migrate:status:preprod   # migrations en attente sur preprod
+npm run migrate:status:prod      # migrations en attente sur prod, lecture seule
+```
+
+Ces commandes demandent la CLI Infisical, connectée au projet Polewin.
 
 ## Règles
 
