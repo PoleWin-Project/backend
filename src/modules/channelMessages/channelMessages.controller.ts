@@ -3,9 +3,10 @@ import { NextFunction, Request, Response } from 'express';
 import { httpErrors } from '../../lib/errors/http';
 import { ListChannelMessagesQuery } from './channelMessages.dto';
 import { ChannelMessagesService } from './channelMessages.service';
+import { parseStringParam } from '../../lib/utils/params';
 
-function parsePositiveInt(value: string, field: string) {
-  const n = Number(value);
+function parsePositiveInt(value: string | string[], field: string) {
+  const n = Number(parseStringParam(value, field));
   if (!Number.isInteger(n) || n <= 0) {
     throw httpErrors.badRequest(`Invalid ${field}`);
   }
