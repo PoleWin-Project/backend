@@ -1,7 +1,7 @@
-import swaggerUi from "swagger-ui-express";
-import YAML from "yamljs";
+import swaggerUi from 'swagger-ui-express';
+import YAML from 'yamljs';
 
-export const swaggerDocument = YAML.load("./swagger.yaml");
+export const swaggerDocument = YAML.load('./swagger.yaml');
 
 const autoAuthJs = `
 window.addEventListener('load', function () {
@@ -29,12 +29,12 @@ window.addEventListener('load', function () {
 `;
 
 const swaggerOpts: any = {
-    explorer: true,
-    customSiteTitle: "PoleWin API Docs",
-    customJsStr: autoAuthJs,
+  explorer: true,
+  customSiteTitle: 'PoleWin API Docs',
+  customJsStr: autoAuthJs,
 };
 
 export const swagger = {
-    serve: swaggerUi.serve,
-    setup: swaggerUi.setup(swaggerDocument, swaggerOpts),
+  serve: swaggerUi.serve,
+  setup: swaggerUi.setup(swaggerDocument, swaggerOpts),
 };

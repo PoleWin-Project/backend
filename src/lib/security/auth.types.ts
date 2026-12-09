@@ -1,4 +1,4 @@
 export type AuthUser = {
-    id: number;
-    roles: string[];
+  id: number;
+  roles: string[];
 };

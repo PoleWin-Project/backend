@@ -26,6 +26,8 @@ npm run dev              # API hors Docker, base du compose
 npm test                 # tests unitaires
 npm run test:db          # tests avec la base
 npm run build            # compilation
+npm run lint             # analyse statique
+npm run format           # formatage du code
 npm run migrate          # migrations
 ```
 

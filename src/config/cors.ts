@@ -1,7 +1,7 @@
-import cors, { CorsOptions } from "cors";
-import { env } from "./env";
+import { CorsOptions } from 'cors';
+import { env } from './env';
 
 export const corsOptions: CorsOptions = {
-    origin: env.corsOrigin,
-    credentials: true,
+  origin: env.corsOrigin,
+  credentials: true,
 };
