@@ -1,4 +1,4 @@
-jest.mock('../modules/paddock/paddock.service', () => ({
+jest.mock('@/modules/paddock/paddock.service.js', () => ({
   paddockService: {
     appearances: jest.fn().mockResolvedValue(new Map()),
     appearance: jest.fn().mockResolvedValue({ frame: null, title: null }),
@@ -6,13 +6,13 @@ jest.mock('../modules/paddock/paddock.service', () => ({
 }));
 // Mode legacy par défaut : les points de saison ne remplacent rien, et il n'y a pas
 // de Saison Bêta archivée dans ces tests (aucune base réelle).
-jest.mock('../modules/championship/scoreSummary', () => ({
+jest.mock('@/modules/championship/scoreSummary.js', () => ({
   withSeasonPoints: jest.fn(async (data: unknown) => data),
 }));
-jest.mock('../modules/seasons/seasons.service', () => ({
+jest.mock('@/modules/seasons/seasons.service.js', () => ({
   seasonsService: { getBetaResult: jest.fn().mockResolvedValue(null) },
 }));
-jest.mock('../modules/users/users.service', () => ({
+jest.mock('@/modules/users/users.service.js', () => ({
   UsersService: jest.fn().mockImplementation(function (this: any) {
     this.getMe = jest.fn();
     this.getPublicProfile = jest.fn();
@@ -24,11 +24,11 @@ jest.mock('../modules/users/users.service', () => ({
 
 import request from 'supertest';
 import express, { Request, Response, NextFunction } from 'express';
-import { UsersService } from '../modules/users/users.service';
-import usersRoutes from '../modules/users/users.routes';
-import { errorHandler } from '../lib/middleware/errorHandler';
-import { notFound } from '../lib/middleware/notFound';
-import { AppError } from '../lib/errors/AppError';
+import { UsersService } from '@/modules/users/users.service.js';
+import usersRoutes from '@/modules/users/users.routes.js';
+import { errorHandler } from '@/lib/middleware/errorHandler.js';
+import { notFound } from '@/lib/middleware/notFound.js';
+import { AppError } from '@/lib/errors/AppError.js';
 
 const MockedClass = UsersService as jest.MockedClass<typeof UsersService>;
 let svc: any;

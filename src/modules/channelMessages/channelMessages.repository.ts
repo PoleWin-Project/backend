@@ -1,6 +1,9 @@
 import { Op } from 'sequelize';
-import { ChannelMessageModel, ChatChannelModel, UserModel } from '../../db/models';
-import { CreateChannelMessageInput, ListChannelMessagesQuery } from './channelMessages.dto';
+import { ChannelMessageModel, ChatChannelModel, UserModel } from '@/db/models/index.js';
+import {
+  CreateChannelMessageInput,
+  ListChannelMessagesQuery,
+} from '@/modules/channelMessages/channelMessages.dto.js';
 
 export class ChannelMessagesRepository {
   findById(id: number) {

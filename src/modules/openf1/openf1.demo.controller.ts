@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
-import { openf1Client } from '../../lib/clients/openf1.client';
-import { OpenF1Service } from './openf1.service';
+import { openf1Client } from '@/lib/clients/openf1.client.js';
+import { OpenF1Service } from '@/modules/openf1/openf1.service.js';
 
 const service = new OpenF1Service();
 

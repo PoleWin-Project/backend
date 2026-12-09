@@ -7,7 +7,7 @@ import {
   Association,
   BelongsToGetAssociationMixin,
 } from 'sequelize';
-import type { PronosticModel } from './pronostic.model';
+import type { PronosticModel } from '@/db/models/pronostic.model.js';
 
 export class PronosticDetailModel extends Model<
   InferAttributes<PronosticDetailModel>,

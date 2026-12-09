@@ -1,6 +1,6 @@
-import { httpErrors } from '../../lib/errors/http';
-import { UserModel } from '../../db/models';
-import { FriendsRepository } from './friends.repository';
+import { httpErrors } from '@/lib/errors/http.js';
+import { UserModel } from '@/db/models/index.js';
+import { FriendsRepository } from '@/modules/friends/friends.repository.js';
 
 export class FriendsService {
   constructor(private readonly repo = new FriendsRepository()) {}

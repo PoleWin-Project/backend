@@ -1,10 +1,13 @@
 import { Router } from 'express';
-import { requireAuth, requireRole } from '../../lib/security/requireAuth';
-import { validateBody, validateQuery } from '../../lib/middleware/validate';
-import { CreateChannelMessageDto, ListChannelMessagesQueryDto } from './channelMessages.dto';
-import { ChannelMessagesController } from './channelMessages.controller';
-import { liveMessages } from './channelMessages.live.controller';
-import { chatLimiter } from '../../lib/middleware/rateLimiter';
+import { requireAuth, requireRole } from '@/lib/security/requireAuth.js';
+import { validateBody, validateQuery } from '@/lib/middleware/validate.js';
+import {
+  CreateChannelMessageDto,
+  ListChannelMessagesQueryDto,
+} from '@/modules/channelMessages/channelMessages.dto.js';
+import { ChannelMessagesController } from '@/modules/channelMessages/channelMessages.controller.js';
+import { liveMessages } from '@/modules/channelMessages/channelMessages.live.controller.js';
+import { chatLimiter } from '@/lib/middleware/rateLimiter.js';
 
 const router = Router();
 const controller = new ChannelMessagesController();

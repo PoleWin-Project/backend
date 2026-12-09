@@ -1,7 +1,7 @@
-import { httpErrors } from '../../lib/errors/http';
-import { RaceSessionModel } from '../../db/models';
-import { ListChatChannelsQuery } from './chatChannels.dto';
-import { ChatChannelsRepository } from './chatChannels.repository';
+import { httpErrors } from '@/lib/errors/http.js';
+import { RaceSessionModel } from '@/db/models/index.js';
+import { ListChatChannelsQuery } from '@/modules/chatChannels/chatChannels.dto.js';
+import { ChatChannelsRepository } from '@/modules/chatChannels/chatChannels.repository.js';
 
 export class ChatChannelsService {
   constructor(private readonly repo = new ChatChannelsRepository()) {}

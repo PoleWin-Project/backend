@@ -1,4 +1,4 @@
-import { UsersService } from './users.service';
+import { UsersService } from '@/modules/users/users.service.js';
 
 const mockRepo = {
   findById: jest.fn(),
@@ -9,7 +9,7 @@ const mockRepo = {
   adminUpdateUser: jest.fn(),
 };
 
-jest.mock('./users.repository', () => ({
+jest.mock('@/modules/users/users.repository.js', () => ({
   UsersRepository: jest.fn().mockImplementation(() => mockRepo),
 }));
 

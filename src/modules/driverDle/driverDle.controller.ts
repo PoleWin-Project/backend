@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { DriverDleService } from './driverDle.service';
+import { DriverDleService } from '@/modules/driverDle/driverDle.service.js';
 
 export class DriverDleController {
   constructor(private readonly service = new DriverDleService()) {}

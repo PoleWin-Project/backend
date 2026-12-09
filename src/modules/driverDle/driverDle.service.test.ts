@@ -1,5 +1,9 @@
-import { DriverDleService, compareDrivers, type DriverDleDriver } from './driverDle.service';
-import { getDailyLimit } from '../games/games.service';
+import {
+  DriverDleService,
+  compareDrivers,
+  type DriverDleDriver,
+} from '@/modules/driverDle/driverDle.service.js';
+import { getDailyLimit } from '@/modules/games/games.service.js';
 
 // computePodiums fait un fetch brut vers Ergast/Jolpi : on le neutralise.
 beforeAll(() => {

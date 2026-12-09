@@ -1,14 +1,14 @@
 import request from 'supertest';
 import express from 'express';
-import openf1Routes from '../modules/openf1/openf1.routes';
-import { errorHandler } from '../lib/middleware/errorHandler';
-import { notFound } from '../lib/middleware/notFound';
+import openf1Routes from '@/modules/openf1/openf1.routes.js';
+import { errorHandler } from '@/lib/middleware/errorHandler.js';
+import { notFound } from '@/lib/middleware/notFound.js';
 
-jest.mock('../lib/clients/openf1.client', () => ({
+jest.mock('@/lib/clients/openf1.client.js', () => ({
   openf1Client: { get: jest.fn() },
 }));
 
-import { openf1Client } from '../lib/clients/openf1.client';
+import { openf1Client } from '@/lib/clients/openf1.client.js';
 const mockGet = openf1Client.get as jest.Mock;
 
 function buildTestApp() {

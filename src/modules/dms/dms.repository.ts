@@ -1,6 +1,6 @@
 import { Op } from 'sequelize';
-import { DirectMessageModel, UserModel, ProfileModel } from '../../db/models';
-import { ListDmsQuery } from './dms.dto';
+import { DirectMessageModel, UserModel, ProfileModel } from '@/db/models/index.js';
+import { ListDmsQuery } from '@/modules/dms/dms.dto.js';
 
 const senderAttrs = ['id', 'username'];
 const profileAttrs = ['avatarUrl', 'displayName'];

@@ -1,8 +1,8 @@
 import { QueryTypes } from 'sequelize';
-import { sequelize } from '../../db/sequelize';
-import { httpErrors } from '../../lib/errors/http';
-import { LeagueModel } from '../../db/models';
-import { seasonsService } from '../seasons/seasons.service';
+import { sequelize } from '@/db/sequelize.js';
+import { httpErrors } from '@/lib/errors/http.js';
+import { LeagueModel } from '@/db/models/index.js';
+import { seasonsService } from '@/modules/seasons/seasons.service.js';
 
 /**
  * Classements du modèle « championship » (SCORING_MODEL=championship).

@@ -1,8 +1,8 @@
 import { Router, Request, Response, NextFunction } from 'express';
-import { requireAuth } from '../../lib/security/requireAuth';
-import { httpErrors } from '../../lib/errors/http';
-import { seasonsService } from './seasons.service';
-import { championshipService } from '../championship/championship.service';
+import { requireAuth } from '@/lib/security/requireAuth.js';
+import { httpErrors } from '@/lib/errors/http.js';
+import { seasonsService } from '@/modules/seasons/seasons.service.js';
+import { championshipService } from '@/modules/championship/championship.service.js';
 
 /**
  * Saisons de championnat (lecture). L'archivage / l'ouverture d'une saison se fait

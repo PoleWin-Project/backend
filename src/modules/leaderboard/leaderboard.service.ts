@@ -1,5 +1,8 @@
-import { httpErrors } from '../../lib/errors/http';
-import { LeaderboardRepository, SessionRankRow } from './leaderboard.repository';
+import { httpErrors } from '@/lib/errors/http.js';
+import {
+  LeaderboardRepository,
+  SessionRankRow,
+} from '@/modules/leaderboard/leaderboard.repository.js';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 

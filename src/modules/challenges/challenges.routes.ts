@@ -1,8 +1,8 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { requireAuth } from '../../lib/security/requireAuth';
-import { validateBody } from '../../lib/middleware/validate';
-import { challengesService } from './challenges.service';
+import { requireAuth } from '@/lib/security/requireAuth.js';
+import { validateBody } from '@/lib/middleware/validate.js';
+import { challengesService } from '@/modules/challenges/challenges.service.js';
 
 const router = Router();
 router.get('/challenges/weekly', requireAuth, async (req, res, next) => {

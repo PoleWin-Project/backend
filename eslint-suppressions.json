@@ -64,11 +64,6 @@
       "count": 1
     }
   },
-  "src/config/version.ts": {
-    "@typescript-eslint/no-require-imports": {
-      "count": 1
-    }
-  },
   "src/db/pg.client.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 1

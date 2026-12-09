@@ -1,10 +1,10 @@
 import { Op, UniqueConstraintError, Transaction } from 'sequelize';
-import { sequelize } from '../../db/sequelize';
-import { sendMail } from '../../config/mailer';
-import { verifyEmailTemplate, resetPasswordTemplate } from '../../lib/utils/emailTemplates';
-import { UserModel, ProfileModel } from '../../db/models';
+import { sequelize } from '@/db/sequelize.js';
+import { sendMail } from '@/config/mailer.js';
+import { verifyEmailTemplate, resetPasswordTemplate } from '@/lib/utils/emailTemplates.js';
+import { UserModel, ProfileModel } from '@/db/models/index.js';
 
-import { hashPassword, verifyPassword } from '../../lib/utils/password';
+import { hashPassword, verifyPassword } from '@/lib/utils/password.js';
 import {
   signAccessToken,
   signRefreshToken,
@@ -13,10 +13,15 @@ import {
   verifyEmailToken,
   verifyRefreshToken,
   verifyPasswordResetToken,
-} from '../../lib/utils/jwt';
-import { LoginInput, RegisterInput, VerifyEmailPayload, PasswordResetPayload } from './auth.dto';
-import { AuthUser } from '../../lib/security/auth.types';
-import { getScoreFields } from '../championship/scoreSummary';
+} from '@/lib/utils/jwt.js';
+import {
+  LoginInput,
+  RegisterInput,
+  VerifyEmailPayload,
+  PasswordResetPayload,
+} from '@/modules/auth/auth.dto.js';
+import { AuthUser } from '@/lib/security/auth.types.js';
+import { getScoreFields } from '@/modules/championship/scoreSummary.js';
 
 export class AuthService {
   async register(input: RegisterInput) {

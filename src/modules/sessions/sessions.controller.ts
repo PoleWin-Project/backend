@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { getSessionsService } from './sessions.service';
+import { getSessionsService } from '@/modules/sessions/sessions.service.js';
 
 export class SessionsController {
   constructor(private readonly service = getSessionsService()) {}

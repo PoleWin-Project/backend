@@ -1,6 +1,6 @@
 const mockTx = { LOCK: { UPDATE: 'UPDATE' } };
 
-jest.mock('../../db/sequelize', () => ({
+jest.mock('@/db/sequelize.js', () => ({
   sequelize: {
     transaction: jest.fn((cb: (tx: object) => unknown) => cb(mockTx)),
     query: jest.fn(async (sql: string) => (sql.includes('RETURNING id') ? [{ id: '1' }] : [])),
@@ -24,28 +24,29 @@ const mockRepo = {
   createPronosticWithDetail: jest.fn(),
 };
 
-jest.mock('./predictions.repository', () => ({
+jest.mock('@/modules/predictions/predictions.repository.js', () => ({
   PredictionsRepository: jest.fn().mockImplementation(() => mockRepo),
   OPEN_PRONOSTIC_STATUSES: ['draft', 'submitted', 'awaiting_verification'],
   RESOLVABLE_STATUSES: ['submitted', 'awaiting_verification'],
 }));
 
-jest.mock('./predictions.autoresolve', () => ({
+jest.mock('@/modules/predictions/predictions.autoresolve.js', () => ({
   autoResolve: jest.fn(),
-  isWinnerForType: jest.requireActual('./predictions.autoresolve').isWinnerForType,
+  isWinnerForType: jest.requireActual('@/modules/predictions/predictions.autoresolve.js')
+    .isWinnerForType,
 }));
 
-jest.mock('../push/push.service', () => ({
+jest.mock('@/modules/push/push.service.js', () => ({
   notifyUser: jest.fn(),
 }));
 
-jest.mock('../../realtime/ws.handler', () => ({
+jest.mock('@/realtime/ws.handler.js', () => ({
   emitToUser: jest.fn(),
 }));
 
-import { PredictionsService } from './predictions.service';
-import { autoResolve } from './predictions.autoresolve';
-import { PredictionModel, PronosticModel } from '../../db/models';
+import { PredictionsService } from '@/modules/predictions/predictions.service.js';
+import { autoResolve } from '@/modules/predictions/predictions.autoresolve.js';
+import { PredictionModel, PronosticModel } from '@/db/models/index.js';
 const mockAutoResolve = autoResolve as jest.Mock;
 const mockPredictionFindByPk = jest.spyOn(PredictionModel, 'findByPk');
 const mockPredictionUpdate = jest.spyOn(PredictionModel, 'update');

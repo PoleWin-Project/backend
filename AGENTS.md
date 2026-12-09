@@ -70,7 +70,6 @@ Le cadrage du 07/12/2026 fixe la cible. Le code migre carte par carte.
 |---|---|---|---|
 | ORM | Sequelize | Drizzle | US-46 |
 | Tests | Jest | Vitest | US-72 |
-| Modules JS | CommonJS | ESM, alias `@/` | US-69 |
 | Auth | JWT maison | Better Auth | US-40 |
 | Temps réel | `ws` | Socket.io | US-58 |
 | Schémas | `<module>.dto.ts` | `<module>.schema.ts`, puis `contracts` | — |

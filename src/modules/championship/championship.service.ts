@@ -1,7 +1,7 @@
 import { QueryTypes, Transaction } from 'sequelize';
-import { sequelize } from '../../db/sequelize';
-import { SeasonScoreModel } from '../../db/models';
-import { seasonsService } from '../seasons/seasons.service';
+import { sequelize } from '@/db/sequelize.js';
+import { SeasonScoreModel } from '@/db/models/index.js';
+import { seasonsService } from '@/modules/seasons/seasons.service.js';
 
 /**
  * Points de championnat — SEUL point d'écriture de `championship_score_events`

@@ -1,12 +1,12 @@
 import { Router } from 'express';
-import { requireRole } from '../../lib/security/requireAuth';
-import { validateBody, validateQuery } from '../../lib/middleware/validate';
+import { requireRole } from '@/lib/security/requireAuth.js';
+import { validateBody, validateQuery } from '@/lib/middleware/validate.js';
 import {
   CreateRaceSessionDto,
   ListRaceSessionsQueryDto,
   UpdateRaceSessionDto,
-} from './raceSessions.dto';
-import { RaceSessionsController } from './raceSessions.controller';
+} from '@/modules/raceSessions/raceSessions.dto.js';
+import { RaceSessionsController } from '@/modules/raceSessions/raceSessions.controller.js';
 
 const router = Router();
 const controller = new RaceSessionsController();

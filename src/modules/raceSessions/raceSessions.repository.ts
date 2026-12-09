@@ -1,10 +1,10 @@
 import { Op } from 'sequelize';
-import { RaceSessionModel } from '../../db/models';
+import { RaceSessionModel } from '@/db/models/index.js';
 import {
   CreateRaceSessionInput,
   ListRaceSessionsQuery,
   UpdateRaceSessionInput,
-} from './raceSessions.dto';
+} from '@/modules/raceSessions/raceSessions.dto.js';
 
 export class RaceSessionsRepository {
   findById(id: number) {

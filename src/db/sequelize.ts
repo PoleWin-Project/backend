@@ -1,5 +1,5 @@
 import { Sequelize } from 'sequelize';
-import { env } from '../config/env';
+import { env } from '@/config/env.js';
 
 if (!env.databaseUrl) {
   console.warn('DATABASE_URL is not set. Sequelize will not connect.');

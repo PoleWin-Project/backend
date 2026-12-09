@@ -1,4 +1,4 @@
-import { weeklySelection, CosmeticKind } from './paddock.rotation';
+import { weeklySelection, CosmeticKind } from '@/modules/paddock/paddock.rotation.js';
 const items = (['helmet', 'suit', 'background', 'frame', 'title'] as CosmeticKind[]).flatMap(
   (kind, index) =>
     Array.from({ length: [8, 11, 4, 3, 3][index] }, (_, n) => ({

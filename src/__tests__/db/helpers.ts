@@ -1,10 +1,10 @@
 /**
- * Outils des tests d'intégration DB (cf. jest.db.config.js).
+ * Outils des tests d'intégration DB (cf. jest.db.config.cjs).
  * ⚠️ resetDb() VIDE les tables : n'est utilisable que sur une base `*_test`
- * (garanti par setup.db.js).
+ * (garanti par setup.db.cjs).
  */
-import { sequelize } from '../../db/sequelize';
-import { migrator } from '../../db/migrator';
+import { sequelize } from '@/db/sequelize.js';
+import { migrator } from '@/db/migrator.js';
 import {
   initModels,
   PredictionModel,
@@ -12,7 +12,7 @@ import {
   RaceSessionModel,
   SeasonModel,
   UserModel,
-} from '../../db/models';
+} from '@/db/models/index.js';
 
 let initialized = false;
 

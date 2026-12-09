@@ -9,9 +9,9 @@ import {
   BelongsToGetAssociationMixin,
   HasOneGetAssociationMixin,
 } from 'sequelize';
-import type { UserModel } from './User.model';
-import type { PredictionModel } from './prediction.model';
-import type { PronosticDetailModel } from './pronosticDetail.model';
+import type { UserModel } from '@/db/models/User.model.js';
+import type { PredictionModel } from '@/db/models/prediction.model.js';
+import type { PronosticDetailModel } from '@/db/models/pronosticDetail.model.js';
 
 export class PronosticModel extends Model<
   InferAttributes<PronosticModel>,

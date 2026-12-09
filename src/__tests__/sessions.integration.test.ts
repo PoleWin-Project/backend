@@ -1,4 +1,4 @@
-jest.mock('../modules/sessions/sessions.service', () => {
+jest.mock('@/modules/sessions/sessions.service.js', () => {
   const SessionsService = jest.fn().mockImplementation(function (this: any) {
     this.list = jest.fn();
     this.getById = jest.fn();
@@ -11,11 +11,11 @@ jest.mock('../modules/sessions/sessions.service', () => {
 
 import request from 'supertest';
 import express, { Request, Response, NextFunction } from 'express';
-import { SessionsService } from '../modules/sessions/sessions.service';
-import sessionsRoutes from '../modules/sessions/sessions.routes';
-import { errorHandler } from '../lib/middleware/errorHandler';
-import { notFound } from '../lib/middleware/notFound';
-import { AppError } from '../lib/errors/AppError';
+import { SessionsService } from '@/modules/sessions/sessions.service.js';
+import sessionsRoutes from '@/modules/sessions/sessions.routes.js';
+import { errorHandler } from '@/lib/middleware/errorHandler.js';
+import { notFound } from '@/lib/middleware/notFound.js';
+import { AppError } from '@/lib/errors/AppError.js';
 
 const MockedClass = SessionsService as jest.MockedClass<typeof SessionsService>;
 let svc: any;

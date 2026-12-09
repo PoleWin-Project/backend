@@ -1,4 +1,4 @@
-import { env } from '../../config/env';
+import { env } from '@/config/env.js';
 
 export function verifyEmailTemplate(token: string) {
   const url = `${env.appUrl}/verify-email?token=${token}`;

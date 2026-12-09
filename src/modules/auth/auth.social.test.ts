@@ -1,24 +1,24 @@
 import { UniqueConstraintError } from 'sequelize';
-import { UserModel, ProfileModel } from '../../db/models';
-import { sequelize } from '../../db/sequelize';
-import { processSocialLogin } from './auth.social';
+import { UserModel, ProfileModel } from '@/db/models/index.js';
+import { sequelize } from '@/db/sequelize.js';
+import { processSocialLogin } from '@/modules/auth/auth.social.js';
 
-jest.mock('../../db/models', () => ({
+jest.mock('@/db/models/index.js', () => ({
   UserModel: { findOne: jest.fn(), create: jest.fn() },
   ProfileModel: { create: jest.fn() },
 }));
-jest.mock('../../db/sequelize', () => ({
+jest.mock('@/db/sequelize.js', () => ({
   sequelize: { transaction: jest.fn() },
 }));
-jest.mock('../championship/scoreSummary', () => ({
+jest.mock('@/modules/championship/scoreSummary.js', () => ({
   getScoreFields: jest
     .fn()
     .mockResolvedValue({ points: 0, championshipPoints: 0, garageCredits: 0 }),
 }));
-jest.mock('../../lib/utils/password', () => ({
+jest.mock('@/lib/utils/password.js', () => ({
   hashPassword: jest.fn().mockResolvedValue('hash'),
 }));
-jest.mock('../../lib/utils/jwt', () => ({
+jest.mock('@/lib/utils/jwt.js', () => ({
   signAccessToken: jest.fn().mockReturnValue('access'),
   signRefreshToken: jest.fn().mockReturnValue('refresh'),
 }));

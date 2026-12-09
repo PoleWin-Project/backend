@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { requireAuth } from '../../lib/security/requireAuth';
-import { validateBody } from '../../lib/middleware/validate';
-import { SendFriendRequestDto, RespondFriendRequestDto } from './friends.dto';
-import { FriendsController } from './friends.controller';
+import { requireAuth } from '@/lib/security/requireAuth.js';
+import { validateBody } from '@/lib/middleware/validate.js';
+import { SendFriendRequestDto, RespondFriendRequestDto } from '@/modules/friends/friends.dto.js';
+import { FriendsController } from '@/modules/friends/friends.controller.js';
 
 const router = Router();
 const ctrl = new FriendsController();

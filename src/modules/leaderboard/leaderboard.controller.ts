@@ -1,10 +1,10 @@
-import { paddockService } from '../paddock/paddock.service';
+import { paddockService } from '@/modules/paddock/paddock.service.js';
 import { Request, Response, NextFunction } from 'express';
-import { LeaderboardService } from './leaderboard.service';
-import { ChampionshipLeaderboardService } from './leaderboard.championship.service';
-import { LeaderboardQuery, LeaderboardQueryDto } from './leaderboard.dto';
-import { isChampionshipMode } from '../../config/env';
-import { LeaguesService } from '../leagues/leagues.service';
+import { LeaderboardService } from '@/modules/leaderboard/leaderboard.service.js';
+import { ChampionshipLeaderboardService } from '@/modules/leaderboard/leaderboard.championship.service.js';
+import { LeaderboardQuery, LeaderboardQueryDto } from '@/modules/leaderboard/leaderboard.dto.js';
+import { isChampionshipMode } from '@/config/env.js';
+import { LeaguesService } from '@/modules/leagues/leagues.service.js';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 

@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { AuthController } from './auth.controller';
-import { validateBody } from '../../lib/middleware/validate';
-import { requireAuth } from '../../lib/security/requireAuth';
-import { authLimiter } from '../../lib/middleware/rateLimiter';
+import { AuthController } from '@/modules/auth/auth.controller.js';
+import { validateBody } from '@/lib/middleware/validate.js';
+import { requireAuth } from '@/lib/security/requireAuth.js';
+import { authLimiter } from '@/lib/middleware/rateLimiter.js';
 import {
   RegisterDto,
   LoginDto,
@@ -13,7 +13,7 @@ import {
   RefreshTokenDto,
   GoogleLoginDto,
   AppleLoginDto,
-} from './auth.dto';
+} from '@/modules/auth/auth.dto.js';
 
 const router = Router();
 const controller = new AuthController();

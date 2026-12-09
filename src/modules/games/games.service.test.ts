@@ -1,13 +1,13 @@
-jest.mock('../../db/sequelize', () => ({
+jest.mock('@/db/sequelize.js', () => ({
   sequelize: { query: jest.fn(), transaction: jest.fn() },
 }));
-jest.mock('../../db/models', () => ({
+jest.mock('@/db/models/index.js', () => ({
   GamePlayModel: { count: jest.fn(), create: jest.fn() },
   ProfileModel: { findOne: jest.fn() },
 }));
 
-import { GamesService } from './games.service';
-import { sequelize } from '../../db/sequelize';
+import { GamesService } from '@/modules/games/games.service.js';
+import { sequelize } from '@/db/sequelize.js';
 
 const queryMock = sequelize.query as jest.Mock;
 

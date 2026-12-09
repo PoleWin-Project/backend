@@ -1,5 +1,5 @@
-import { migrator } from './migrator';
-import { sequelize } from './sequelize';
+import { migrator } from '@/db/migrator.js';
+import { sequelize } from '@/db/sequelize.js';
 
 async function main() {
   const cmd = process.argv[2] ?? 'up';

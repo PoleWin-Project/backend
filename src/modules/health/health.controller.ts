@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
-import * as healthService from './health.service';
-import { appVersion, appName } from '../../config/version';
-import { env } from '../../config/env';
+import * as healthService from '@/modules/health/health.service.js';
+import { appVersion, appName } from '@/config/version.js';
+import { env } from '@/config/env.js';
 
 export function health(_req: Request, res: Response) {
   res.json(healthService.getHealth());

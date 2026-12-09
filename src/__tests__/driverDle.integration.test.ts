@@ -1,4 +1,4 @@
-jest.mock('../modules/driverDle/driverDle.service', () => ({
+jest.mock('@/modules/driverDle/driverDle.service.js', () => ({
   DriverDleService: jest.fn().mockImplementation(function (this: any) {
     this.getRoster = jest.fn();
     this.guess = jest.fn();
@@ -7,11 +7,11 @@ jest.mock('../modules/driverDle/driverDle.service', () => ({
 
 import request from 'supertest';
 import express, { Request, Response, NextFunction } from 'express';
-import { DriverDleService } from '../modules/driverDle/driverDle.service';
-import driverDleRoutes from '../modules/driverDle/driverDle.routes';
-import { errorHandler } from '../lib/middleware/errorHandler';
-import { notFound } from '../lib/middleware/notFound';
-import { AppError } from '../lib/errors/AppError';
+import { DriverDleService } from '@/modules/driverDle/driverDle.service.js';
+import driverDleRoutes from '@/modules/driverDle/driverDle.routes.js';
+import { errorHandler } from '@/lib/middleware/errorHandler.js';
+import { notFound } from '@/lib/middleware/notFound.js';
+import { AppError } from '@/lib/errors/AppError.js';
 
 const MockedClass = DriverDleService as jest.MockedClass<typeof DriverDleService>;
 let svc: any;

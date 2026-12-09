@@ -1,9 +1,9 @@
 import { Op, QueryTypes, Transaction } from 'sequelize';
-import { GamePlayModel, ProfileModel } from '../../db/models';
-import { httpErrors } from '../../lib/errors/http';
-import { sequelize } from '../../db/sequelize';
-import { isChampionshipMode } from '../../config/env';
-import { garageService } from '../garage/garage.service';
+import { GamePlayModel, ProfileModel } from '@/db/models/index.js';
+import { httpErrors } from '@/lib/errors/http.js';
+import { sequelize } from '@/db/sequelize.js';
+import { isChampionshipMode } from '@/config/env.js';
+import { garageService } from '@/modules/garage/garage.service.js';
 
 const DEFAULT_DAILY_LIMIT = 3;
 

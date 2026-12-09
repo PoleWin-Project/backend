@@ -1,4 +1,4 @@
-jest.mock('../modules/predictions/predictions.service', () => ({
+jest.mock('@/modules/predictions/predictions.service.js', () => ({
   PredictionsService: jest.fn().mockImplementation(function (this: any) {
     this.getBySession = jest.fn();
     this.getById = jest.fn();
@@ -18,11 +18,11 @@ jest.mock('../modules/predictions/predictions.service', () => ({
 
 import request from 'supertest';
 import express, { Request, Response, NextFunction } from 'express';
-import { PredictionsService } from '../modules/predictions/predictions.service';
-import predictionsRoutes from '../modules/predictions/predictions.routes';
-import { errorHandler } from '../lib/middleware/errorHandler';
-import { notFound } from '../lib/middleware/notFound';
-import { AppError } from '../lib/errors/AppError';
+import { PredictionsService } from '@/modules/predictions/predictions.service.js';
+import predictionsRoutes from '@/modules/predictions/predictions.routes.js';
+import { errorHandler } from '@/lib/middleware/errorHandler.js';
+import { notFound } from '@/lib/middleware/notFound.js';
+import { AppError } from '@/lib/errors/AppError.js';
 
 const MockedClass = PredictionsService as jest.MockedClass<typeof PredictionsService>;
 let svc: any;

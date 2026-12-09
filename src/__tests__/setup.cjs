@@ -1,5 +1,5 @@
 /**
- * Fichier JS (pas TS) pour éviter tout problème de compilation ts-jest.
+ * Fichier CommonJS (pas TS) pour éviter tout problème de compilation ts-jest.
  * S'exécute avant chaque fichier de test, avant que les modules soient importés.
  * dotenv ne remplace pas les vars déjà définies → ces valeurs prennent la priorité sur .env.
  */

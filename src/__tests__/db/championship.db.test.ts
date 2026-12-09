@@ -6,7 +6,7 @@
  */
 // expo-server-sdk est un module ESM que ts-jest ne sait pas charger : on neutralise
 // l'envoi de notifications (aucun push réel pendant les tests).
-jest.mock('../../modules/push/push.service', () => ({
+jest.mock('@/modules/push/push.service.js', () => ({
   notifyUser: jest.fn().mockResolvedValue(undefined),
   broadcastToAll: jest.fn().mockResolvedValue(undefined),
   PushService: jest.fn().mockImplementation(() => ({
@@ -19,7 +19,7 @@ import fs from 'fs';
 import path from 'path';
 import request from 'supertest';
 import { QueryTypes } from 'sequelize';
-import { env } from '../../config/env';
+import { env } from '@/config/env.js';
 import {
   ChampionshipScoreEventModel,
   GamePlayModel,
@@ -30,16 +30,16 @@ import {
   SeasonScoreModel,
   SeasonModel,
   SeasonFinalStandingModel,
-} from '../../db/models';
-import { seasonsService } from '../../modules/seasons/seasons.service';
-import { OpenF1Service } from '../../modules/openf1/openf1.service';
-import { PredictionsService } from '../../modules/predictions/predictions.service';
-import { GamesService } from '../../modules/games/games.service';
-import { garageService } from '../../modules/garage/garage.service';
-import { championshipService } from '../../modules/championship/championship.service';
-import { ChampionshipLeaderboardService } from '../../modules/leaderboard/leaderboard.championship.service';
-import { createApp } from '../../app';
-import { signAccessToken } from '../../lib/utils/jwt';
+} from '@/db/models/index.js';
+import { seasonsService } from '@/modules/seasons/seasons.service.js';
+import { OpenF1Service } from '@/modules/openf1/openf1.service.js';
+import { PredictionsService } from '@/modules/predictions/predictions.service.js';
+import { GamesService } from '@/modules/games/games.service.js';
+import { garageService } from '@/modules/garage/garage.service.js';
+import { championshipService } from '@/modules/championship/championship.service.js';
+import { ChampionshipLeaderboardService } from '@/modules/leaderboard/leaderboard.championship.service.js';
+import { createApp } from '@/app.js';
+import { signAccessToken } from '@/lib/utils/jwt.js';
 import {
   closeDb,
   createActiveSeason,
@@ -48,7 +48,7 @@ import {
   FAKE_STANDINGS,
   resetDb,
   setupDb,
-} from './helpers';
+} from '@/__tests__/db/helpers.js';
 
 const predictions = new PredictionsService();
 const games = new GamesService();
@@ -582,7 +582,8 @@ describe('API (mode championship)', () => {
 // ── Garde-fous statiques ─────────────────────────────────────────────────────
 
 describe('Séparation des deux ressources (statique)', () => {
-  const read = (rel: string) => fs.readFileSync(path.join(__dirname, '../../modules', rel), 'utf8');
+  const read = (rel: string) =>
+    fs.readFileSync(path.join(process.cwd(), 'src/modules', rel), 'utf8');
 
   it("T18 — le module pronostics n'importe jamais le Garage", () => {
     for (const f of [

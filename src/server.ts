@@ -1,17 +1,17 @@
-import './lib/types/express';
+import '@/lib/types/express.js';
 
 import * as Sentry from '@sentry/node';
 import { createServer } from 'http';
-import { createApp } from './app';
-import { env } from './config/env';
-import { logger } from './config/logger';
-import { connectToDatabase } from './db/pg.client';
-import { initModels } from './db/models';
-import { sequelize } from './db/sequelize';
-import { autoResolveScheduler } from './modules/predictions/autoresolve.scheduler';
-import { sessionStartScheduler } from './modules/raceSessions/sessionStart.scheduler';
-import { setupWsServer } from './realtime/ws.handler';
-import { getSessionsService } from './modules/sessions/sessions.service';
+import { createApp } from '@/app.js';
+import { env } from '@/config/env.js';
+import { logger } from '@/config/logger.js';
+import { connectToDatabase } from '@/db/pg.client.js';
+import { initModels } from '@/db/models/index.js';
+import { sequelize } from '@/db/sequelize.js';
+import { autoResolveScheduler } from '@/modules/predictions/autoresolve.scheduler.js';
+import { sessionStartScheduler } from '@/modules/raceSessions/sessionStart.scheduler.js';
+import { setupWsServer } from '@/realtime/ws.handler.js';
+import { getSessionsService } from '@/modules/sessions/sessions.service.js';
 
 if (env.sentryDsn) {
   Sentry.init({ dsn: env.sentryDsn, environment: env.nodeEnv });

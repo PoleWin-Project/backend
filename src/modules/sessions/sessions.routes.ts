@@ -1,8 +1,12 @@
 import { Router } from 'express';
-import { SessionsController } from './sessions.controller';
-import { requireRole } from '../../lib/security/requireAuth';
-import { validateBody, validateQuery } from '../../lib/middleware/validate';
-import { CreateSessionDto, ListSessionsQueryDto, UpdateSessionDto } from './sessions.dto';
+import { SessionsController } from '@/modules/sessions/sessions.controller.js';
+import { requireRole } from '@/lib/security/requireAuth.js';
+import { validateBody, validateQuery } from '@/lib/middleware/validate.js';
+import {
+  CreateSessionDto,
+  ListSessionsQueryDto,
+  UpdateSessionDto,
+} from '@/modules/sessions/sessions.dto.js';
 
 const router = Router();
 const ctrl = new SessionsController();

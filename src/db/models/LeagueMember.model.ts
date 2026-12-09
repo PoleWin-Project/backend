@@ -8,8 +8,8 @@ import {
   Association,
   BelongsToGetAssociationMixin,
 } from 'sequelize';
-import type { LeagueModel } from './League.model';
-import type { UserModel } from './User.model';
+import type { LeagueModel } from '@/db/models/League.model.js';
+import type { UserModel } from '@/db/models/User.model.js';
 
 export class LeagueMemberModel extends Model<
   InferAttributes<LeagueMemberModel>,

@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { OpenF1Controller } from './openf1.controller';
-import * as live from './openf1.live.controller';
-import * as demo from './openf1.demo.controller';
+import { OpenF1Controller } from '@/modules/openf1/openf1.controller.js';
+import * as live from '@/modules/openf1/openf1.live.controller.js';
+import * as demo from '@/modules/openf1/openf1.demo.controller.js';
 
 const router = Router();
 const ctrl = new OpenF1Controller();

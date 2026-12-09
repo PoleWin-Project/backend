@@ -10,12 +10,12 @@ import {
   HasManyGetAssociationsMixin,
 } from 'sequelize';
 
-import type { ProfileModel } from './profile.model';
-import type { ChannelMessageModel } from './channelMessage.model';
-import type { PronosticModel } from './pronostic.model';
-import type { LeagueModel } from './League.model';
-import type { LeagueMemberModel } from './LeagueMember.model';
-import type { UserBadgeModel } from './userBadge.model';
+import type { ProfileModel } from '@/db/models/profile.model.js';
+import type { ChannelMessageModel } from '@/db/models/channelMessage.model.js';
+import type { PronosticModel } from '@/db/models/pronostic.model.js';
+import type { LeagueModel } from '@/db/models/League.model.js';
+import type { LeagueMemberModel } from '@/db/models/LeagueMember.model.js';
+import type { UserBadgeModel } from '@/db/models/userBadge.model.js';
 
 export class UserModel extends Model<
   InferAttributes<UserModel>,

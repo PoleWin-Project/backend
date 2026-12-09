@@ -1,4 +1,4 @@
-import { openf1Client } from '../../lib/clients/openf1.client';
+import { openf1Client } from '@/lib/clients/openf1.client.js';
 import {
   OpenF1Driver,
   OpenF1DriverParams,
@@ -12,7 +12,7 @@ import {
   OpenF1Team,
   OpenF1TeamRadio,
   OpenF1Weather,
-} from './openf1.types';
+} from '@/modules/openf1/openf1.types.js';
 
 const DRIVER_ROSTER_CACHE_TTL_MS = 30 * 1000;
 

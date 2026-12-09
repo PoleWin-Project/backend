@@ -1,6 +1,6 @@
 import { Resend } from 'resend';
-import { env } from './env';
-import { logger } from './logger';
+import { env } from '@/config/env.js';
+import { logger } from '@/config/logger.js';
 
 const resend = env.resendApiKey ? new Resend(env.resendApiKey) : null;
 

@@ -1,7 +1,7 @@
 import { QueryTypes, Transaction } from 'sequelize';
-import { sequelize } from '../../db/sequelize';
-import { LeagueMemberModel, LeagueModel, ProfileModel, UserModel } from '../../db/models';
-import type { LeagueScoringMode } from './leagues.dto';
+import { sequelize } from '@/db/sequelize.js';
+import { LeagueMemberModel, LeagueModel, ProfileModel, UserModel } from '@/db/models/index.js';
+import type { LeagueScoringMode } from '@/modules/leagues/leagues.dto.js';
 
 export interface LeagueSummaryRow {
   id: number;

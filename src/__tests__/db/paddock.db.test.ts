@@ -1,21 +1,32 @@
-jest.mock('../../modules/push/push.service', () => ({
+jest.mock('@/modules/push/push.service.js', () => ({
   notifyUser: jest.fn(),
   broadcastToAll: jest.fn(),
   PushService: jest.fn(),
 }));
 import request from 'supertest';
-import { createApp } from '../../app';
-import { signAccessToken } from '../../lib/utils/jwt';
-import { env } from '../../config/env';
-import { sequelize } from '../../db/sequelize';
-import { ProfileModel, GarageTransactionModel, BadgeModel, UserBadgeModel } from '../../db/models';
-import * as rotation from '../../modules/paddock/paddock.rotation';
+import { createApp } from '@/app.js';
+import { signAccessToken } from '@/lib/utils/jwt.js';
+import { env } from '@/config/env.js';
+import { sequelize } from '@/db/sequelize.js';
+import {
+  ProfileModel,
+  GarageTransactionModel,
+  BadgeModel,
+  UserBadgeModel,
+} from '@/db/models/index.js';
+import * as rotation from '@/modules/paddock/paddock.rotation.js';
 import { QueryTypes } from 'sequelize';
-import { paddockService } from '../../modules/paddock/paddock.service';
-import { garageService } from '../../modules/garage/garage.service';
-import { getScoreFields } from '../../modules/championship/scoreSummary';
-import * as badgeMigration from '../../db/migrations/2026102500-replace-founder-badge';
-import { setupDb, resetDb, closeDb, createUser, createActiveSeason } from './helpers';
+import { paddockService } from '@/modules/paddock/paddock.service.js';
+import { garageService } from '@/modules/garage/garage.service.js';
+import { getScoreFields } from '@/modules/championship/scoreSummary.js';
+import * as badgeMigration from '@/db/migrations/2026102500-replace-founder-badge.js';
+import {
+  setupDb,
+  resetDb,
+  closeDb,
+  createUser,
+  createActiveSeason,
+} from '@/__tests__/db/helpers.js';
 
 beforeAll(setupDb);
 beforeEach(async () => {

@@ -9,8 +9,8 @@ import {
   BelongsToGetAssociationMixin,
   HasManyGetAssociationsMixin,
 } from 'sequelize';
-import type { UserModel } from './User.model';
-import type { LeagueMemberModel } from './LeagueMember.model';
+import type { UserModel } from '@/db/models/User.model.js';
+import type { LeagueMemberModel } from '@/db/models/LeagueMember.model.js';
 
 export class LeagueModel extends Model<
   InferAttributes<LeagueModel>,

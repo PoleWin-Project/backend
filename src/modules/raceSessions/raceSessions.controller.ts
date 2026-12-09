@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { RaceSessionsService } from './raceSessions.service';
+import { RaceSessionsService } from '@/modules/raceSessions/raceSessions.service.js';
 
 export class RaceSessionsController {
   constructor(private readonly service = new RaceSessionsService()) {}

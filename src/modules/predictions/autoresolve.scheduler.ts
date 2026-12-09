@@ -1,8 +1,8 @@
 import { Op } from 'sequelize';
-import { logger } from '../../config/logger';
-import { env } from '../../config/env';
-import { PredictionModel, PronosticModel, RaceSessionModel } from '../../db/models';
-import { PredictionsService } from './predictions.service';
+import { logger } from '@/config/logger.js';
+import { env } from '@/config/env.js';
+import { PredictionModel, PronosticModel, RaceSessionModel } from '@/db/models/index.js';
+import { PredictionsService } from '@/modules/predictions/predictions.service.js';
 
 const INTERVAL_MS = 5 * 60 * 1000; // every 5 minutes
 

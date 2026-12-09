@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from 'express';
-import { httpErrors } from '../../lib/errors/http';
-import { ChatChannelsService } from './chatChannels.service';
-import { ListChatChannelsQuery } from './chatChannels.dto';
+import { httpErrors } from '@/lib/errors/http.js';
+import { ChatChannelsService } from '@/modules/chatChannels/chatChannels.service.js';
+import { ListChatChannelsQuery } from '@/modules/chatChannels/chatChannels.dto.js';
 
 function parsePositiveInt(value: string, field: string) {
   const n = Number(value);

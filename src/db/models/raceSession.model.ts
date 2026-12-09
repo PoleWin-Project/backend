@@ -8,8 +8,8 @@ import {
   Association,
   HasManyGetAssociationsMixin,
 } from 'sequelize';
-import type { PredictionModel } from './prediction.model';
-import type { ChatChannelModel } from './chatChannel.model';
+import type { PredictionModel } from '@/db/models/prediction.model.js';
+import type { ChatChannelModel } from '@/db/models/chatChannel.model.js';
 
 export class RaceSessionModel extends Model<
   InferAttributes<RaceSessionModel>,

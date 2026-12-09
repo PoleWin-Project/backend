@@ -1,5 +1,5 @@
-import { getHealth } from './health.service';
-import { appVersion } from '../../config/version';
+import { getHealth } from '@/modules/health/health.service.js';
+import { appVersion } from '@/config/version.js';
 
 describe('health.service — getHealth()', () => {
   it('retourne status ok', () => {

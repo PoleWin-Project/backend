@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
-import { PushService } from './push.service';
-import { RegisterPushTokenInput, RemovePushTokenInput } from './push.dto';
+import { PushService } from '@/modules/push/push.service.js';
+import { RegisterPushTokenInput, RemovePushTokenInput } from '@/modules/push/push.dto.js';
 
 export class PushController {
   constructor(private readonly service = new PushService()) {}

@@ -1,10 +1,10 @@
 import { QueryTypes, Transaction } from 'sequelize';
-import { sequelize } from '../../db/sequelize';
-import { isChampionshipMode } from '../../config/env';
-import { httpErrors } from '../../lib/errors/http';
-import { garageService } from '../garage/garage.service';
+import { sequelize } from '@/db/sequelize.js';
+import { isChampionshipMode } from '@/config/env.js';
+import { httpErrors } from '@/lib/errors/http.js';
+import { garageService } from '@/modules/garage/garage.service.js';
 
-import { weeklySelection, CosmeticKind } from './paddock.rotation';
+import { weeklySelection, CosmeticKind } from '@/modules/paddock/paddock.rotation.js';
 
 type Item = {
   code: string;

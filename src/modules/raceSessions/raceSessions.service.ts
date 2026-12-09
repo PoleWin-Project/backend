@@ -1,13 +1,13 @@
-import { httpErrors } from '../../lib/errors/http';
-import { OpenF1Service } from '../openf1/openf1.service';
-import { ChatChannelsService } from '../chatChannels/chatChannels.service';
+import { httpErrors } from '@/lib/errors/http.js';
+import { OpenF1Service } from '@/modules/openf1/openf1.service.js';
+import { ChatChannelsService } from '@/modules/chatChannels/chatChannels.service.js';
 import {
   CreateRaceSessionInput,
   ListRaceSessionsQuery,
   UpdateRaceSessionInput,
-} from './raceSessions.dto';
-import { RaceSessionsRepository } from './raceSessions.repository';
-import { countPronosticsForSession } from '../predictions/predictions.repository';
+} from '@/modules/raceSessions/raceSessions.dto.js';
+import { RaceSessionsRepository } from '@/modules/raceSessions/raceSessions.repository.js';
+import { countPronosticsForSession } from '@/modules/predictions/predictions.repository.js';
 
 export class RaceSessionsService {
   constructor(

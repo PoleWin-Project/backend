@@ -1,8 +1,11 @@
-import { httpErrors } from '../../lib/errors/http';
-import { ChatChannelModel, UserModel } from '../../db/models';
-import { CreateChannelMessageInput, ListChannelMessagesQuery } from './channelMessages.dto';
-import { ChannelMessagesRepository } from './channelMessages.repository';
-import { chatLiveService } from './channelMessages.live';
+import { httpErrors } from '@/lib/errors/http.js';
+import { ChatChannelModel, UserModel } from '@/db/models/index.js';
+import {
+  CreateChannelMessageInput,
+  ListChannelMessagesQuery,
+} from '@/modules/channelMessages/channelMessages.dto.js';
+import { ChannelMessagesRepository } from '@/modules/channelMessages/channelMessages.repository.js';
+import { chatLiveService } from '@/modules/channelMessages/channelMessages.live.js';
 
 export class ChannelMessagesService {
   constructor(private readonly repo = new ChannelMessagesRepository()) {}

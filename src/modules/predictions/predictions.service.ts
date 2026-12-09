@@ -1,14 +1,14 @@
 import { Op, QueryTypes, Transaction, UniqueConstraintError } from 'sequelize';
-import { sequelize } from '../../db/sequelize';
-import { httpErrors } from '../../lib/errors/http';
-import { env, isChampionshipMode } from '../../config/env';
-import { logger } from '../../config/logger';
-import { PredictionModel, PronosticModel } from '../../db/models';
+import { sequelize } from '@/db/sequelize.js';
+import { httpErrors } from '@/lib/errors/http.js';
+import { env, isChampionshipMode } from '@/config/env.js';
+import { logger } from '@/config/logger.js';
+import { PredictionModel, PronosticModel } from '@/db/models/index.js';
 import {
   OPEN_PRONOSTIC_STATUSES,
   PredictionsRepository,
   RESOLVABLE_STATUSES,
-} from './predictions.repository';
+} from '@/modules/predictions/predictions.repository.js';
 import {
   CreatePredictionInput,
   ListMyPronosticsQuery,
@@ -16,20 +16,20 @@ import {
   ResolveInput,
   UpdatePredictionInput,
   UpdatePronosticInput,
-} from './predictions.dto';
-import { autoResolve, isWinnerForType } from './predictions.autoresolve';
-import { isResultCandidateConfirmed } from './predictionResultState';
-import { notifyUser } from '../push/push.service';
-import { emitToUser } from '../../realtime/ws.handler';
-import { seasonsService } from '../seasons/seasons.service';
-import { championshipService } from '../championship/championship.service';
-import { rewardOptionsService } from '../championship/rewardOptions.service';
+} from '@/modules/predictions/predictions.dto.js';
+import { autoResolve, isWinnerForType } from '@/modules/predictions/predictions.autoresolve.js';
+import { isResultCandidateConfirmed } from '@/modules/predictions/predictionResultState.js';
+import { notifyUser } from '@/modules/push/push.service.js';
+import { emitToUser } from '@/realtime/ws.handler.js';
+import { seasonsService } from '@/modules/seasons/seasons.service.js';
+import { championshipService } from '@/modules/championship/championship.service.js';
+import { rewardOptionsService } from '@/modules/championship/rewardOptions.service.js';
 import {
   computeAwardedPoints,
   normalizePronosticValue,
   pickReward,
   REWARD_RULE_VERSION,
-} from '../championship/rewardScale';
+} from '@/modules/championship/rewardScale.js';
 
 /**
  * Espace de noms des verrous consultatifs Postgres (pg_advisory_xact_lock) utilisés

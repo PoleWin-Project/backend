@@ -1,8 +1,12 @@
 import { Op } from 'sequelize';
-import { PredictionModel, RaceSessionModel } from '../../db/models';
-import { CreateSessionInput, ListSessionsQuery, UpdateSessionInput } from './sessions.dto';
-import { sequelize } from '../../db/sequelize';
-import { OpenF1Session } from '../openf1/openf1.types';
+import { PredictionModel, RaceSessionModel } from '@/db/models/index.js';
+import {
+  CreateSessionInput,
+  ListSessionsQuery,
+  UpdateSessionInput,
+} from '@/modules/sessions/sessions.dto.js';
+import { sequelize } from '@/db/sequelize.js';
+import { OpenF1Session } from '@/modules/openf1/openf1.types.js';
 
 export class SessionsRepository {
   findAll(query: ListSessionsQuery) {

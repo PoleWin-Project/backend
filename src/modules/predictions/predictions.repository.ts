@@ -6,7 +6,7 @@ import {
   PronosticDetailModel,
   ProfileModel,
   RaceSessionModel,
-} from '../../db/models';
+} from '@/db/models/index.js';
 
 /** Statuts d'un pronostic qui attend encore son résultat. */
 export const OPEN_PRONOSTIC_STATUSES = ['draft', 'submitted', 'awaiting_verification'] as const;
@@ -16,7 +16,7 @@ import {
   CreatePredictionInput,
   ListMyPronosticsQuery,
   UpdatePredictionInput,
-} from './predictions.dto';
+} from '@/modules/predictions/predictions.dto.js';
 
 /**
  * Nombre de pronostics rattachés aux prédictions d'une session. Une session qui en a

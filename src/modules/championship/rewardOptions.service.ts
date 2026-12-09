@@ -1,13 +1,13 @@
 import { Transaction } from 'sequelize';
-import { logger } from '../../config/logger';
-import { PredictionModel, PredictionRewardOptionModel } from '../../db/models';
-import { OpenF1Service } from '../openf1/openf1.service';
+import { logger } from '@/config/logger.js';
+import { PredictionModel, PredictionRewardOptionModel } from '@/db/models/index.js';
+import { OpenF1Service } from '@/modules/openf1/openf1.service.js';
 import {
   buildRewardOptions,
   DRIVER_PREDICTION_TYPES,
   DriverStandingInput,
   REWARD_RULE_VERSION,
-} from './rewardScale';
+} from '@/modules/championship/rewardScale.js';
 
 const STANDINGS_TTL_MS = 60 * 60 * 1000; // 1 h : le classement ne bouge qu'après une session
 

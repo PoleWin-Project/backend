@@ -1,10 +1,10 @@
-import { BadgeModel, UserBadgeModel } from '../../db/models';
-import { isChampionshipMode } from '../../config/env';
-import { championshipService } from './championship.service';
-import { garageService } from '../garage/garage.service';
-import { seasonsService } from '../seasons/seasons.service';
+import { BadgeModel, UserBadgeModel } from '@/db/models/index.js';
+import { isChampionshipMode } from '@/config/env.js';
+import { championshipService } from '@/modules/championship/championship.service.js';
+import { garageService } from '@/modules/garage/garage.service.js';
+import { seasonsService } from '@/modules/seasons/seasons.service.js';
 
-import { paddockService } from '../paddock/paddock.service';
+import { paddockService } from '@/modules/paddock/paddock.service.js';
 
 export const PIONEER_BADGE_CODE = 'pionnier_du_paddock';
 

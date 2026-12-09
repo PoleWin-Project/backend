@@ -2,7 +2,7 @@
  * 🏎️ Live OpenF1 Data Feed — China Qualifying (session_key: 11241)
  *
  * Usage:
- *   ./node_modules/.bin/ts-node scripts/live-openf1.ts
+ *   npx tsx scripts/live-openf1.ts
  *
  * Ctrl+C pour arrêter.
  */

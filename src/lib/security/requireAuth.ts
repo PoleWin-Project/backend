@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { httpErrors } from '../errors/http';
+import { httpErrors } from '@/lib/errors/http.js';
 
 export function requireAuth(req: Request, _res: Response, next: NextFunction) {
   if (!req.user) return next(httpErrors.unauthorized('Missing auth'));
